@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Ein Programm, zwei Gesichter: Das Setup legt die exe zweimal ab –
+      WomText.exe     Textverarbeitung (Briefe, .docx/.rtf/.txt)
+      WomTabelle.exe  Tabellenkalkulation (Formeln, .xlsx/.csv)
+    Welche Oberfläche startet, entscheidet der Dateiname (oder /text bzw. /tabelle).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>WomOffice</AssemblyName>
+    <RootNamespace>WomOffice</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Company>Christian Pollak</Company>
+    <Product>WomOffice</Product>
+    <Description>WomText und WomTabelle – Briefe und Tabellen</Description>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\logo-shield.png" />
+    <Resource Include="Assets\text.ico" />
+    <Resource Include="Assets\tabelle.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+  </ItemGroup>
+</Project>

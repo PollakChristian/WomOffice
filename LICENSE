@@ -1,0 +1,23 @@
+WomOffice (WomText und WomTabelle)
+Copyright (c) 2026 Christian Pollak. Alle Rechte vorbehalten.
+
+Diese Software einschließlich Quellcode, Logos und Grafiken ist urheberrechtlich
+geschützt. Ohne vorherige schriftliche Zustimmung des Rechteinhabers ist es nicht
+gestattet, die Software oder Teile davon zu kopieren, zu verändern, zu verbreiten,
+zu veröffentlichen, zu unterlizenzieren oder zu verkaufen.
+
+Die Nutzung der vom Rechteinhaber offiziell bereitgestellten Installationsprogramme
+ist für den privaten und geschäftlichen Gebrauch gestattet.
+
+DIE SOFTWARE WIRD OHNE MÄNGELGEWÄHR („WIE BESEHEN“) BEREITGESTELLT. SOWEIT
+GESETZLICH ZULÄSSIG, IST DIE HAFTUNG FÜR SCHÄDEN AUS DER NUTZUNG AUSGESCHLOSSEN;
+DIES GILT NICHT BEI VORSATZ, GROBER FAHRLÄSSIGKEIT SOWIE BEI VERLETZUNG VON
+LEBEN, KÖRPER ODER GESUNDHEIT.
+
+-------------------------------------------------------------------------------
+Verwendete Fremdbibliotheken (eigene Lizenzen, unverändert eingebunden):
+  - MailKit / MimeKit (MIT-Lizenz)               https://github.com/jstedfast/MailKit
+  - Microsoft Authentication Library (MIT-Lizenz) https://github.com/AzureAD/microsoft-authentication-library-for-dotnet
+  - Microsoft Edge WebView2 SDK (Microsoft-Lizenz) https://www.nuget.org/packages/Microsoft.Web.WebView2
+  - PDFsharp (MIT-Lizenz)                        https://github.com/empira/PDFsharp
+  - .NET Runtime (MIT-Lizenz)                    https://github.com/dotnet/runtime

@@ -1,0 +1,158 @@
+<Window x:Class="WomOffice.Text.TextWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WomText" Width="1180" Height="860" MinWidth="760" MinHeight="460"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Page}" UseLayoutRounding="True">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- ===== Kopfleiste ===== -->
+    <Border Grid.Row="0" Background="{StaticResource SidebarBg}">
+      <Grid>
+        <Rectangle Fill="{StaticResource HexPattern}" Opacity="0.13"/>
+        <DockPanel Margin="12,8,10,8" LastChildFill="False">
+          <Image Source="/Assets/logo-shield.png" Width="34" Height="34" DockPanel.Dock="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel DockPanel.Dock="Left" Margin="10,0,24,0" VerticalAlignment="Center">
+            <TextBlock Text="WomText" Foreground="White" FontSize="17" FontWeight="SemiBold"/>
+            <TextBlock x:Name="DocTitle" Text="Neues Dokument" Foreground="{StaticResource Steel}" FontSize="11.5"/>
+          </StackPanel>
+          <Button Style="{StaticResource HeadBtn}" Tag="&#xE710;" Content="Neu" Click="New_Click" ToolTip="Neues, leeres Dokument (Strg+N)" DockPanel.Dock="Left"/>
+          <Button Style="{StaticResource HeadBtn}" Tag="&#xE715;" Content="Brief" Click="Letter_Click" ToolTip="Neuen Brief nach DIN 5008 anlegen (passt ins Fensterkuvert)" DockPanel.Dock="Left"/>
+          <Button Style="{StaticResource HeadBtn}" Tag="&#xE8E5;" Content="Öffnen" Click="Open_Click" ToolTip="Dokument öffnen – auch Word-Dateien (Strg+O)" DockPanel.Dock="Left"/>
+          <Button x:Name="RecentBtn" Style="{StaticResource HeadBtn}" Tag="&#xE81C;" Padding="8,6" Click="Recent_Click" ToolTip="Zuletzt geöffnet" DockPanel.Dock="Left"/>
+          <Button Style="{StaticResource HeadBtn}" Tag="&#xE74E;" Content="Speichern" Click="Save_Click" ToolTip="Speichern (Strg+S)" DockPanel.Dock="Left"/>
+          <Button Style="{StaticResource HeadBtn}" Tag="&#xE792;" Content="Speichern unter" Click="SaveAs_Click" DockPanel.Dock="Left"/>
+          <Button Style="{StaticResource HeadBtn}" Tag="&#xE749;" Content="Drucken" Click="Print_Click" ToolTip="Drucken (Strg+P)" DockPanel.Dock="Left"/>
+          <Button Style="{StaticResource HeadBtn}" Tag="&#xEA90;" Content="Als PDF" Click="Pdf_Click" ToolTip="Als PDF-Datei speichern" DockPanel.Dock="Left"/>
+        </DockPanel>
+      </Grid>
+    </Border>
+
+    <!-- ===== Werkzeugleiste ===== -->
+    <Border Grid.Row="1" Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+      <WrapPanel Margin="8,5" VerticalAlignment="Center">
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE7A7;" Click="Undo_Click" ToolTip="Rückgängig (Strg+Z)"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE7A6;" Click="Redo_Click" ToolTip="Wiederholen (Strg+Y)"/>
+        <Border Style="{StaticResource ToolSep}"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE8C6;" Click="Cut_Click" ToolTip="Ausschneiden (Strg+X)"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE8C8;" Click="Copy_Click" ToolTip="Kopieren (Strg+C)"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE77F;" Click="Paste_Click" ToolTip="Einfügen (Strg+V)"/>
+        <Border Style="{StaticResource ToolSep}"/>
+        <ComboBox x:Name="StyleBox" Style="{StaticResource ToolCombo}" Width="122" ToolTip="Absatzart" SelectionChanged="StyleBox_Changed">
+          <ComboBoxItem Content="Standard" Tag=""/>
+          <ComboBoxItem Content="Titel" Tag="Title" FontSize="15"/>
+          <ComboBoxItem Content="Überschrift 1" Tag="Heading1" FontWeight="Bold" FontSize="14"/>
+          <ComboBoxItem Content="Überschrift 2" Tag="Heading2" FontWeight="Bold"/>
+          <ComboBoxItem Content="Überschrift 3" Tag="Heading3" FontWeight="SemiBold"/>
+        </ComboBox>
+        <ComboBox x:Name="FontBox" Style="{StaticResource ToolCombo}" Width="150" IsEditable="True" ToolTip="Schriftart"
+                  SelectionChanged="FontBox_Changed" KeyDown="FontBox_KeyDown"/>
+        <ComboBox x:Name="SizeBox" Style="{StaticResource ToolCombo}" Width="62" IsEditable="True" ToolTip="Schriftgröße"
+                  SelectionChanged="SizeBox_Changed" KeyDown="SizeBox_KeyDown"/>
+        <ToggleButton x:Name="BoldBtn" Style="{StaticResource ToolToggle}" Click="Bold_Click" ToolTip="Fett (Strg+B)">
+          <TextBlock Text="F" FontWeight="Bold" FontSize="15"/>
+        </ToggleButton>
+        <ToggleButton x:Name="ItalicBtn" Style="{StaticResource ToolToggle}" Click="Italic_Click" ToolTip="Kursiv (Strg+I)">
+          <TextBlock Text="K" FontStyle="Italic" FontSize="15" FontFamily="Georgia"/>
+        </ToggleButton>
+        <ToggleButton x:Name="UnderBtn" Style="{StaticResource ToolToggle}" Click="Underline_Click" ToolTip="Unterstrichen (Strg+U)">
+          <TextBlock Text="U" TextDecorations="Underline" FontSize="15"/>
+        </ToggleButton>
+        <Button x:Name="FontColorBtn" Style="{StaticResource ToolBtn}" Click="FontColor_Click" ToolTip="Schriftfarbe">
+          <Grid Width="18">
+            <TextBlock Text="A" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Center" Margin="0,-3,0,0"/>
+            <Rectangle Height="3" VerticalAlignment="Bottom" Fill="#C00000" Margin="0,0,0,-2"/>
+          </Grid>
+        </Button>
+        <Button x:Name="MarkerBtn" Style="{StaticResource ToolBtn}" Click="Marker_Click" ToolTip="Textmarker">
+          <Grid Width="18">
+            <TextBlock Text="&#xE7E6;" Style="{StaticResource IconText}" Margin="0,-3,0,0"/>
+            <Rectangle Height="3" VerticalAlignment="Bottom" Fill="#FFFF00" Margin="0,0,0,-2"/>
+          </Grid>
+        </Button>
+        <Border Style="{StaticResource ToolSep}"/>
+        <ToggleButton x:Name="AlignLeftBtn" Style="{StaticResource ToolToggle}" Click="AlignLeft_Click" ToolTip="Linksbündig (Strg+L)">
+          <TextBlock Text="&#xE8E4;" Style="{StaticResource IconText}"/>
+        </ToggleButton>
+        <ToggleButton x:Name="AlignCenterBtn" Style="{StaticResource ToolToggle}" Click="AlignCenter_Click" ToolTip="Zentriert (Strg+E)">
+          <TextBlock Text="&#xE8E3;" Style="{StaticResource IconText}"/>
+        </ToggleButton>
+        <ToggleButton x:Name="AlignRightBtn" Style="{StaticResource ToolToggle}" Click="AlignRight_Click" ToolTip="Rechtsbündig (Strg+R)">
+          <TextBlock Text="&#xE8E2;" Style="{StaticResource IconText}"/>
+        </ToggleButton>
+        <ToggleButton x:Name="AlignJustBtn" Style="{StaticResource ToolToggle}" Click="AlignJustify_Click" ToolTip="Blocksatz (Strg+J)">
+          <TextBlock Text="&#xE8E1;" Style="{StaticResource IconText}"/>
+        </ToggleButton>
+        <Border Style="{StaticResource ToolSep}"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE8FD;" Click="Bullets_Click" ToolTip="Aufzählung mit Punkten"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE9D5;" Click="Numbering_Click" ToolTip="Nummerierte Liste"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE291;" Click="Outdent_Click" ToolTip="Einzug verkleinern"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE290;" Click="Indent_Click" ToolTip="Einzug vergrößern"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE9E9;" Click="LineSpacing_Click" ToolTip="Zeilenabstand"/>
+        <Border Style="{StaticResource ToolSep}"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xEB9F;" Click="Picture_Click" ToolTip="Bild einfügen"/>
+        <Button x:Name="TableBtn" Style="{StaticResource ToolBtn}" Tag="&#xE80A;" Click="Table_Click" ToolTip="Tabelle einfügen"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE7C3;" Click="PageBreak_Click" ToolTip="Neue Seite beginnen (Strg+Enter)"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE787;" Click="Date_Click" ToolTip="Heutiges Datum einfügen"/>
+        <Border Style="{StaticResource ToolSep}"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="&#xE721;" Click="Find_Click" ToolTip="Suchen und Ersetzen (Strg+F)"/>
+      </WrapPanel>
+    </Border>
+
+    <!-- ===== Hinweis ===== -->
+    <Border x:Name="InfoBar" Grid.Row="2" Style="{StaticResource InfoBar}" Visibility="Collapsed">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Tag="&#xE711;" Padding="6,2" Click="InfoClose_Click"/>
+        <TextBlock x:Name="InfoText" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{StaticResource Ink}"/>
+      </DockPanel>
+    </Border>
+
+    <!-- ===== Suchen & Ersetzen ===== -->
+    <Border x:Name="FindPanel" Grid.Row="3" Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Visibility="Collapsed">
+      <WrapPanel Margin="10,6">
+        <TextBox x:Name="FindBox" Width="210" Tag="Suchen …" KeyDown="FindBox_KeyDown" Margin="0,0,6,0"/>
+        <Button Style="{StaticResource Outline}" Content="Weitersuchen" Click="FindNext_Click" Margin="0,0,16,0"/>
+        <TextBox x:Name="ReplaceBox" Width="210" Tag="Ersetzen durch …" Margin="0,0,6,0"/>
+        <Button Style="{StaticResource Outline}" Content="Ersetzen" Click="Replace_Click" Margin="0,0,6,0"/>
+        <Button Style="{StaticResource Outline}" Content="Alle ersetzen" Click="ReplaceAll_Click"/>
+        <Button Style="{StaticResource Ghost}" Tag="&#xE711;" Padding="6,4" Margin="8,0,0,0" Click="FindClose_Click"/>
+      </WrapPanel>
+    </Border>
+
+    <!-- ===== Seite ===== -->
+    <ScrollViewer x:Name="Scroller" Grid.Row="4" Background="#E4E9EF" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <Border x:Name="PageBorder" Background="White" Margin="40,30,40,40" HorizontalAlignment="Center" VerticalAlignment="Top">
+        <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.16" Direction="270"/></Border.Effect>
+        <RichTextBox x:Name="Editor" BorderThickness="0" Background="Transparent" Padding="0" AcceptsTab="True"
+                     VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled"
+                     SpellCheck.IsEnabled="True" IsDocumentEnabled="True" FocusVisualStyle="{x:Null}"
+                     SelectionBrush="{StaticResource Accent}"
+                     SelectionChanged="Editor_SelectionChanged" TextChanged="Editor_TextChanged"
+                     ContextMenuOpening="Editor_ContextMenuOpening">
+          <RichTextBox.ContextMenu>
+            <ContextMenu/>
+          </RichTextBox.ContextMenu>
+        </RichTextBox>
+      </Border>
+    </ScrollViewer>
+
+    <!-- ===== Statuszeile ===== -->
+    <Border Grid.Row="5" Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+      <DockPanel Margin="12,3,6,3">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Style="{StaticResource Ghost}" Tag="&#xE71F;" Padding="5,3" Click="ZoomOut_Click" ToolTip="Verkleinern"/>
+          <TextBlock x:Name="ZoomText" Text="100 %" Width="44" TextAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource InkSoft}"/>
+          <Button Style="{StaticResource Ghost}" Tag="&#xE8A3;" Padding="5,3" Click="ZoomIn_Click" ToolTip="Vergrößern"/>
+        </StackPanel>
+        <TextBlock x:Name="StatusText" Foreground="{StaticResource InkSoft}" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

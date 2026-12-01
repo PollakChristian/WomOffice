@@ -1,0 +1,108 @@
+<Window x:Class="WomOffice.Text.LetterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Neuer Brief" Width="760" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="{StaticResource Card}">
+  <StackPanel>
+    <Border Background="{StaticResource SidebarBg}" Padding="22,14">
+      <StackPanel>
+        <TextBlock Text="Neuer Brief" Foreground="White" FontSize="19" FontWeight="SemiBold"/>
+        <TextBlock Text="Nach DIN 5008 – die Anschrift passt genau ins Fenster eines DIN-lang-Umschlags." Foreground="{StaticResource Steel}" Margin="0,2,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <Grid Margin="22,12,22,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="24"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <StackPanel>
+        <TextBlock Text="Ihr Absender" Style="{StaticResource SectionTitle}" Margin="0,6,0,0"/>
+        <TextBlock Text="Vor- und Nachname" Style="{StaticResource Label}"/>
+        <TextBox x:Name="AName"/>
+        <TextBlock Text="Straße und Hausnummer" Style="{StaticResource Label}"/>
+        <TextBox x:Name="AStrasse"/>
+        <TextBlock Text="PLZ und Ort" Style="{StaticResource Label}"/>
+        <TextBox x:Name="AOrt" Tag="z. B. 12345 Musterstadt"/>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="Telefon (freiwillig)" Style="{StaticResource Label}"/>
+            <TextBox x:Name="ATelefon"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="E-Mail (freiwillig)" Style="{StaticResource Label}"/>
+            <TextBox x:Name="AEmail"/>
+          </StackPanel>
+        </Grid>
+        <CheckBox x:Name="Remember" Content="Absender für die nächsten Briefe merken" IsChecked="True" Margin="0,12,0,0"/>
+      </StackPanel>
+
+      <StackPanel Grid.Column="2">
+        <TextBlock Text="Empfänger" Style="{StaticResource SectionTitle}" Margin="0,6,0,0"/>
+        <TextBlock Text="Anschrift (eine Angabe pro Zeile, höchstens 6 Zeilen)" Style="{StaticResource Label}"/>
+        <TextBox x:Name="Empfaenger" AcceptsReturn="True" Height="118" VerticalContentAlignment="Top" TextWrapping="NoWrap"
+                 Tag="Firma Beispiel GmbH&#x0a;Frau Erika Muster&#x0a;Hauptstraße 1&#x0a;12345 Musterstadt"/>
+        <TextBlock Text="Betreff" Style="{StaticResource Label}"/>
+        <TextBox x:Name="Betreff" Tag="z. B. Kündigung meines Vertrags Nr. 12345"/>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="150"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="Ort (für die Datumszeile)" Style="{StaticResource Label}"/>
+            <TextBox x:Name="Ort"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Datum" Style="{StaticResource Label}"/>
+            <DatePicker x:Name="Datum"/>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </Grid>
+
+    <Grid Margin="22,4,22,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="24"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Text="Anrede" Style="{StaticResource Label}"/>
+        <ComboBox x:Name="Anrede" IsEditable="True">
+          <ComboBoxItem Content="Sehr geehrte Damen und Herren,"/>
+          <ComboBoxItem Content="Sehr geehrte Frau …,"/>
+          <ComboBoxItem Content="Sehr geehrter Herr …,"/>
+          <ComboBoxItem Content="Liebe …,"/>
+          <ComboBoxItem Content="Lieber …,"/>
+          <ComboBoxItem Content="Hallo …,"/>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <TextBlock Text="Grußformel" Style="{StaticResource Label}"/>
+        <ComboBox x:Name="Gruss" IsEditable="True">
+          <ComboBoxItem Content="Mit freundlichen Grüßen"/>
+          <ComboBoxItem Content="Freundliche Grüße"/>
+          <ComboBoxItem Content="Viele Grüße"/>
+          <ComboBoxItem Content="Herzliche Grüße"/>
+          <ComboBoxItem Content="Liebe Grüße"/>
+        </ComboBox>
+      </StackPanel>
+    </Grid>
+
+    <Border Background="{StaticResource Page}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Margin="0,22,0,0" Padding="22,12">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Abbrechen" Style="{StaticResource Outline}" IsCancel="True" MinWidth="110" Margin="0,0,10,0"/>
+        <Button Content="Brief anlegen" Tag="&#xE715;" Style="{StaticResource Primary}" IsDefault="True" MinWidth="150" Click="Ok_Click"/>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</Window>

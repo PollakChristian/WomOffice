@@ -1,0 +1,17 @@
+# Build-Ausgaben (fertige Setups kommen in GitHub-Releases, nicht ins Repo)
+bin/
+obj/
+dist/
+
+# Persönliche Einstellungen – nie hochladen
+outlook-client-id.txt
+*.user
+.vs/
+.vscode/
+.idea/
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+desktop.ini
+test/

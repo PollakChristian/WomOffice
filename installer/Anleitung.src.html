@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WomText und WomTabelle – Anleitung</title>
+<style>
+  :root {
+    --navy: #0E2546; --navy2: #081630; --accent: #1FB5C9; --accent-d: #138A9C; --soft-a: #E3F6F9;
+    --ink: #0B1B2E; --muted: #5B6B7D; --line: #DCE3EB; --soft: #F2F5F9; --steel: #A9B6C4;
+    --warn: #DE9600; --danger: #C8364A; --star: #E3A21A;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #E9EEF4; color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  .page { max-width: 940px; margin: 0 auto; background: #fff; padding: 0 0 48px; box-shadow: 0 0 40px rgba(14,37,70,.08); }
+
+  .logo-top { text-align: center; padding: 34px 24px 14px; background: #fff; }
+  .logo-top img { width: 340px; max-width: 80%; height: auto; }
+  header.cover { position: relative; overflow: hidden; text-align: center; padding: 26px 24px 28px; color: #fff;
+    background: linear-gradient(160deg, #10305C 0%, #0A1C3A 55%, #071328 100%); }
+  header.cover::before { content: ""; position: absolute; inset: 0; opacity: .16;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='30'%3E%3Cpath d='M0 15 L9 0 L26 0 L35 15 L26 30 L9 30 Z M35 15 L52 15' fill='none' stroke='%234F8FD6' stroke-width='1'/%3E%3Ccircle cx='35' cy='15' r='2' fill='%234F8FD6'/%3E%3C/svg%3E"); }
+  header.cover > * { position: relative; }
+  header.cover h1 { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0; font-size: 2.5rem; font-weight: 600; letter-spacing: -.01em; }
+  header.cover h1 img { width: 58px; height: auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+  header.cover .brand { color: var(--steel); font-size: .8rem; font-weight: 600; letter-spacing: .25em; }
+  header.cover p { margin: 12px 0 0; color: #C9D4E0; font-size: 1.12rem; }
+  .steel { height: 4px; background: linear-gradient(90deg, #6E7C8C, #E9EEF3, #6E7C8C); }
+
+  nav.toc { margin: 28px 40px 0; padding: 20px 26px; background: var(--soft); border-radius: 14px; }
+  nav.toc h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--navy); }
+  nav.toc ol { margin: 0; padding-left: 1.3em; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--accent-d); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  section { padding: 8px 40px 0; }
+  h2.chapter { display: flex; align-items: center; gap: 14px; margin: 46px 0 14px; font-size: 1.6rem; color: var(--navy); break-after: avoid; }
+  h2.chapter .num { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem;
+    color: #fff; background: var(--navy); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--steel); }
+  h3 { color: var(--navy); margin: 26px 0 8px; font-size: 1.18rem; break-after: avoid; }
+  p { margin: 0 0 14px; }
+  kbd { font: 600 .85em "Segoe UI", sans-serif; background: var(--soft); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; }
+  .ui { font-weight: 600; color: var(--navy); }
+
+  figure { margin: 22px 0 26px; break-inside: avoid; }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; text-align: center; }
+
+  .box { border-radius: 12px; padding: 14px 20px; margin: 18px 0; border-left: 6px solid; break-inside: avoid; }
+  .box.tip { background: var(--soft-a); border-color: var(--accent); }
+  .box.warn { background: #FFF6E2; border-color: var(--warn); }
+  .box.danger { background: #FDEEEE; border-color: var(--danger); }
+  .box strong:first-child { display: block; margin-bottom: 2px; }
+
+  ol.steps { list-style: none; padding: 0; margin: 10px 0 18px; counter-reset: s; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 4px 0 14px 52px; break-inside: avoid; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: .95rem; break-inside: avoid; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); color: var(--navy); }
+
+  /* ---------- Fenster-Nachbildungen ---------- */
+  .mock { border-radius: 10px; overflow: hidden; border: 1px solid #C9D1DC; box-shadow: 0 14px 34px rgba(14,37,70,.16); background: #fff; font-size: 13px; line-height: 1.4; }
+  .tbar { display: flex; align-items: center; gap: 8px; height: 32px; padding-left: 12px; background: #0E2A46; color: #fff; font-size: 12px; }
+  .tbar img { width: 16px; height: 16px; }
+  .tbar .c { margin-left: auto; display: flex; }
+  .tbar .c span { width: 42px; text-align: center; opacity: .8; }
+
+  .app { display: grid; grid-template-columns: 175px 230px 1fr; height: 400px; }
+  .side { position: relative; background: linear-gradient(170deg, #0E2A52, #0A1C3A 55%, #071328); color: #C9D4E0; padding: 12px 8px; overflow: hidden; }
+  .side .brand { display: flex; align-items: center; gap: 8px; padding: 0 6px 10px; border-bottom: 1px solid rgba(233,238,243,.25); margin-bottom: 10px; }
+  .side .brand img { width: 38px; }
+  .side .brand b { color: #fff; font-size: 16px; font-weight: 600; display: block; line-height: 1.1; }
+  .side .brand small { color: var(--steel); font-size: 7.5px; letter-spacing: .14em; font-weight: 600; }
+  .side .new { background: var(--accent); color: #fff; font-weight: 600; text-align: center; border-radius: 6px; padding: 6px; margin: 0 4px 8px; }
+  .side .h { font-size: 9.5px; color: #7F93AA; font-weight: 600; margin: 10px 8px 3px; }
+  .side .acc { color: #fff; font-weight: 600; font-size: 11.5px; margin: 4px 8px 2px; }
+  .side .it { display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 5px; font-size: 12px; }
+  .side .it.sel { background: rgba(31,181,201,.2); color: #fff; box-shadow: inset 3px 0 0 var(--accent); }
+  .side .bd { background: var(--accent); color: #081630; font-size: 10px; font-weight: 700; border-radius: 9px; padding: 0 6px; }
+  .side .foot { position: absolute; bottom: 10px; left: 16px; font-size: 11.5px; }
+
+  .list { border-right: 1px solid var(--line); background: #fff; }
+  .list .hd { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .list .hd b { font-size: 16px; display: block; }
+  .list .hd small { color: var(--muted); }
+  .list .search { margin-top: 8px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; color: var(--steel); font-size: 11.5px; }
+  .msg { padding: 7px 12px 7px 20px; border-bottom: 1px solid var(--line); position: relative; }
+  .msg .t { display: flex; justify-content: space-between; font-size: 12px; }
+  .msg .s { color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .msg.unread .t b { font-weight: 700; }
+  .msg.unread::before { content: ""; position: absolute; left: 7px; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .msg.unread .t span { color: var(--accent-d); font-weight: 600; }
+  .msg.sel { background: var(--soft-a); box-shadow: inset 3px 0 0 var(--accent); }
+
+  .read { background: #fff; display: flex; flex-direction: column; }
+  .read .bar { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 8px 14px 4px; font-size: 11.5px; color: var(--ink); }
+  .read .bar span.del { color: var(--danger); }
+  .read .subj { padding: 0 14px; font-size: 16px; font-weight: 600; }
+  .read .from { display: flex; align-items: center; gap: 9px; padding: 8px 14px 10px; border-bottom: 1px solid var(--line); }
+  .read .av { width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 11px; border: 1.5px solid var(--steel); }
+  .read .from small { color: var(--muted); display: block; }
+  .read .body { padding: 12px 16px; color: #334; font-size: 12.5px; }
+
+  .tasks { padding: 16px 20px; background: var(--soft); }
+  .tasks h4 { margin: 0; font-size: 20px; } .tasks h4 i { color: var(--accent); font-style: normal; margin-right: 8px; }
+  .tasks .sub { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .tasks .add { background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; color: var(--steel); margin-bottom: 10px; }
+  .tasks .add b { color: var(--accent); margin-right: 6px; }
+  .task { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; margin-bottom: 6px; }
+  .task .ck { width: 16px; height: 16px; border-radius: 50%; border: 1.6px solid var(--steel); flex: none; }
+  .task .ck.on { background: var(--accent); border-color: var(--accent); }
+  .task div { flex: 1; } .task small { display: block; color: var(--muted); font-size: 11px; }
+  .task small.over { color: var(--danger); } .task small.today { color: var(--accent-d); }
+  .task .st { color: var(--steel); font-size: 15px; } .task .st.on { color: var(--star); }
+
+  .setup { width: 520px; max-width: 100%; margin: 0 auto; }
+  .setup .head { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 24px; color: #fff;
+    background: linear-gradient(160deg, #102C56, #071328); border-bottom: 3px solid; border-image: linear-gradient(90deg,#6E7C8C,#E9EEF3,#6E7C8C) 1; }
+  .setup .head img { width: 84px; }
+  .setup .head b { font-size: 24px; font-weight: 600; display: block; line-height: 1.1; }
+  .setup .head span { color: var(--steel); font-size: 13px; }
+  .setup .head small { display: block; color: #7F93AA; font-size: 8px; letter-spacing: .2em; font-weight: 600; margin-top: 4px; }
+  .setup .bodyx { padding: 18px 28px 20px; }
+  .setup .bodyx b.t { font-size: 16px; display: block; margin-bottom: 4px; }
+  .setup .bodyx p { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .setup .cb { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  .setup .cb i { width: 14px; height: 14px; border: 1px solid #888; border-radius: 2px; display: inline-grid; place-items: center; font-style: normal; font-size: 10px; background: #fff; }
+  .setup .path { color: var(--steel); font-size: 11px; margin-top: 10px; }
+  .setup .foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 24px; background: var(--soft); border-top: 1px solid var(--line); }
+  .btn { border-radius: 4px; padding: 6px 18px; font-size: 13px; border: 1px solid var(--line); background: #fff; }
+  .btn.p { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.r { background: var(--danger); border-color: var(--danger); color: #fff; font-weight: 600; }
+
+  .form { padding: 14px 20px; background: var(--soft); }
+  .form label { display: block; color: var(--muted); font-size: 11.5px; margin: 8px 0 3px; }
+  .form .f { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font-size: 12.5px; }
+  .form .f.focus { border-color: var(--accent); }
+  .form .row3 { display: grid; grid-template-columns: 1fr 60px 100px; gap: 8px; }
+  .form .hint { background: var(--soft-a); border: 1px solid #BFE7EE; border-radius: 6px; padding: 6px 10px; font-size: 12px; margin-top: 10px; }
+  .form .ok { color: var(--accent-d); font-size: 12px; margin-top: 10px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; break-inside: avoid; }
+  .card h4 { margin: 0 0 4px; color: var(--navy); }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  footer { margin: 50px 40px 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; display: flex; align-items: center; gap: 14px; }
+  footer img { width: 44px; }
+
+  @media (max-width: 760px) {
+    section, nav.toc, footer { margin-left: 0; margin-right: 0; padding-left: 18px; padding-right: 18px; }
+    nav.toc { margin: 20px 16px 0; } nav.toc ol { columns: 1; }
+    .app { grid-template-columns: 1fr; height: auto; } .side, .list { display: none; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; font-size: 13pt; } .page { box-shadow: none; max-width: none; }
+    .logo-top, header.cover, .side, .setup .head, .tbar, h2.chapter .num, ol.steps > li::before, .btn.p, .btn.r, .side .new, .msg.unread::before, .task .ck.on, .read .av
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .chapter-break { break-before: page; }
+    a { color: inherit; text-decoration: none; }
+  }
+  code { font: .92em Consolas, monospace; background: var(--soft); padding: 1px 6px; border-radius: 4px; }
+  header.cover h1 img { width: 54px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="logo-top"><img src="../src/Assets/logo-full.jpg" alt="Logo Christian Pollak"></div>
+<div class="steel"></div>
+<header class="cover">
+  <h1><img src="../src/Assets/text-256.png" alt="">WomText <img src="../src/Assets/tabelle-256.png" alt="">WomTabelle</h1>
+  <p>Briefe schreiben und rechnen – einfach, ohne Abo.<br>Die Anleitung zum Installieren und Benutzen.</p>
+</header>
+<div class="steel"></div>
+
+<nav class="toc">
+  <h2>Inhalt</h2>
+  <ol>
+    <li><a href="#ueberblick">Was ist das?</a></li>
+    <li><a href="#installieren">Installieren</a></li>
+    <li><a href="#brief">Einen Brief schreiben</a></li>
+    <li><a href="#text">Mit WomText arbeiten</a></li>
+    <li><a href="#tabelle">Mit WomTabelle rechnen</a></li>
+    <li><a href="#formeln">Formeln – die wichtigsten</a></li>
+    <li><a href="#office">Word- und Excel-Dateien</a></li>
+    <li><a href="#drucken">Drucken und PDF</a></li>
+    <li><a href="#deinstallieren">Deinstallieren</a></li>
+    <li><a href="#hilfe">Hilfe bei Problemen</a></li>
+  </ol>
+</nav>
+
+<section id="ueberblick">
+  <h2 class="chapter"><span class="num">1</span>Was ist das?</h2>
+  <p>Zwei schlanke Programme für den Alltag – mit genau den Knöpfen, die man wirklich braucht:</p>
+  <table>
+    <tr><th></th><th>WomText</th><th>WomTabelle</th></tr>
+    <tr><td><b>Ersetzt</b></td><td>Microsoft Word</td><td>Microsoft Excel</td></tr>
+    <tr><td><b>Gut für</b></td><td>Briefe, Kündigungen, Einladungen, Listen</td><td>Haushaltsbuch, Nebenkosten, Listen, Berechnungen</td></tr>
+    <tr><td><b>Öffnet</b></td><td>.docx (Word), .rtf, .txt</td><td>.xlsx (Excel), .csv</td></tr>
+    <tr><td><b>Besonderheit</b></td><td>Brief-Assistent nach DIN 5008 – passt ins Fensterkuvert</td><td>Formeln auf Deutsch wie in Excel: <code>=SUMME(B2:B10)</code></td></tr>
+  </table>
+  <div class="box tip"><strong>Gut zu wissen</strong>Beide Programme kosten nichts im Monat, brauchen kein Microsoft-Konto und kein Internet. Ihre Dateien bleiben auf Ihrem PC.</div>
+</section>
+
+<section id="installieren" class="chapter-break">
+  <h2 class="chapter"><span class="num">2</span>Installieren</h2>
+  <ol class="steps">
+    <li>Doppelklicken Sie auf <span class="ui">WomOffice-Setup-x64.exe</span> (bei Surface-/Snapdragon-PCs: <span class="ui">…-arm64.exe</span>).</li>
+    <li>Falls Windows warnt („Der Computer wurde durch Windows geschützt“): auf <span class="ui">Weitere Informationen</span> und dann <span class="ui">Trotzdem ausführen</span> klicken.</li>
+    <li>Auf <span class="ui">Installieren</span> klicken. Nach wenigen Sekunden finden Sie <b>WomText</b> und <b>WomTabelle</b> im Startmenü und auf dem Desktop.</li>
+  </ol>
+  <div class="box tip"><strong>Word- und Excel-Dateien per Doppelklick</strong>Ist im Setup das Häkchen „Word- und Excel-Dateien … öffnen“ gesetzt, öffnen sich .docx- und .xlsx-Dateien direkt in WomText bzw. WomTabelle. Fragt Windows beim ersten Doppelklick „Wie möchten Sie diese Datei öffnen?“, wählen Sie WomText bzw. WomTabelle und „Immer“.</div>
+</section>
+
+<section id="brief" class="chapter-break">
+  <h2 class="chapter"><span class="num">3</span>Einen Brief schreiben</h2>
+  <ol class="steps">
+    <li>WomText öffnen und oben auf <span class="ui">Brief</span> klicken.</li>
+    <li>Ihren Absender eintragen (wird gemerkt – beim nächsten Brief ist er schon da), dann Empfänger, Betreff, Anrede und Grußformel.</li>
+    <li><span class="ui">Brief anlegen</span> klicken. Der Satz „Hier steht Ihr Text.“ ist schon markiert – einfach lostippen.</li>
+    <li><span class="ui">Drucken</span>, falten, in einen Umschlag <b>DIN lang mit Fenster</b> stecken – die Anschrift sitzt genau im Fenster.</li>
+  </ol>
+  <div class="box tip"><strong>Tipp</strong>Beim Speichern schlägt WomText den Betreff als Dateinamen vor, z. B. „Kündigung Vertrag 4711.docx“.</div>
+</section>
+
+<section id="text" class="chapter-break">
+  <h2 class="chapter"><span class="num">4</span>Mit WomText arbeiten</h2>
+  <table>
+    <tr><th>Ich möchte …</th><th>So geht's</th></tr>
+    <tr><td>Text fett, kursiv, unterstrichen</td><td>Text markieren, dann <span class="ui">F</span>, <span class="ui">K</span> oder <span class="ui">U</span> – oder <kbd>Strg</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd></td></tr>
+    <tr><td>Eine Überschrift</td><td>In die Zeile klicken, links in der Werkzeugleiste <span class="ui">Überschrift 1</span> wählen</td></tr>
+    <tr><td>Schriftart, Größe, Farbe, Textmarker</td><td>Die Auswahlfelder und die Knöpfe mit dem „A“ und dem Stift</td></tr>
+    <tr><td>Aufzählung oder Nummerierung</td><td>Knöpfe mit den Punkten bzw. Zahlen; <kbd>Tab</kbd> rückt eine Ebene tiefer</td></tr>
+    <tr><td>Bild einfügen</td><td>Bild-Knopf. Größe ändern: Rechtsklick auf das Bild → <span class="ui">Bild größer/kleiner</span></td></tr>
+    <tr><td>Tabelle einfügen</td><td>Tabellen-Knopf, mit der Maus Spalten × Zeilen wählen. Zeilen hinzufügen: Rechtsklick in die Tabelle</td></tr>
+    <tr><td>Neue Seite beginnen</td><td><kbd>Strg</kbd>+<kbd>Enter</kbd>. Eine feine Linie zeigt den Seitenwechsel</td></tr>
+    <tr><td>Datum einfügen</td><td>Kalender-Knopf</td></tr>
+    <tr><td>Wort suchen und ersetzen</td><td><kbd>Strg</kbd>+<kbd>F</kbd></td></tr>
+    <tr><td>Tippfehler korrigieren</td><td>Rot unterstrichene Wörter mit der rechten Maustaste anklicken – Vorschläge erscheinen</td></tr>
+    <tr><td>Etwas rückgängig machen</td><td><kbd>Strg</kbd>+<kbd>Z</kbd> oder der Pfeil oben links</td></tr>
+  </table>
+</section>
+
+<section id="tabelle" class="chapter-break">
+  <h2 class="chapter"><span class="num">5</span>Mit WomTabelle rechnen</h2>
+  <p>Klicken Sie in eine Zelle und tippen Sie einfach los. WomTabelle erkennt, was Sie meinen:</p>
+  <table>
+    <tr><th>Sie tippen</th><th>WomTabelle macht daraus</th></tr>
+    <tr><td><code>12,50 €</code></td><td>eine Zahl im Euro-Format</td></tr>
+    <tr><td><code>19%</code></td><td>eine Prozentzahl (rechnet mit 0,19)</td></tr>
+    <tr><td><code>24.12.2026</code></td><td>ein Datum (man kann damit rechnen: <code>=A1+30</code>)</td></tr>
+    <tr><td><code>=B2*3</code></td><td>eine Formel – das Ergebnis erscheint in der Zelle, die Formel oben in der Leiste</td></tr>
+  </table>
+  <ul>
+    <li><b>Σ Summe</b>: unter eine Zahlenspalte klicken und auf <span class="ui">Σ Summe</span> – dann <kbd>Enter</kbd>.</li>
+    <li><b>Ausfüllen</b>: das kleine Quadrat unten rechts an der markierten Zelle nach unten ziehen. Formeln passen sich an, Zahlenreihen (1, 2, 3 …), Datumsangaben und Monatsnamen werden fortgesetzt.</li>
+    <li><b>In Formeln Zellen anklicken</b>: Während Sie <code>=SUMME(</code> tippen, einfach die Zellen mit der Maus markieren.</li>
+    <li><b>Spaltenbreite</b>: Trennlinie oben zwischen den Buchstaben ziehen; Doppelklick passt die Breite an.</li>
+    <li><b>Mehrere Blätter</b>: unten mit <span class="ui">+</span> hinzufügen, Doppelklick zum Umbenennen.</li>
+    <li>Markieren Sie mehrere Zahlen, zeigt die Leiste unten sofort <b>Summe, Mittelwert und Anzahl</b>.</li>
+  </ul>
+</section>
+
+<section id="formeln" class="chapter-break">
+  <h2 class="chapter"><span class="num">6</span>Formeln – die wichtigsten</h2>
+  <p>Formeln beginnen immer mit <code>=</code>. Mehrere Angaben werden – wie im deutschen Excel – mit Semikolon <code>;</code> getrennt. Über den Knopf <span class="ui">fx</span> finden Sie alle Funktionen mit Beispiel.</p>
+  <table>
+    <tr><th>Formel</th><th>Bedeutung</th></tr>
+    <tr><td><code>=SUMME(B2:B10)</code></td><td>Zählt alle Zahlen von B2 bis B10 zusammen</td></tr>
+    <tr><td><code>=MITTELWERT(B2:B10)</code></td><td>Durchschnitt</td></tr>
+    <tr><td><code>=MIN(…)</code> / <code>=MAX(…)</code></td><td>Kleinster / größter Wert</td></tr>
+    <tr><td><code>=WENN(B2&gt;100;"teuer";"ok")</code></td><td>Wenn-dann-sonst</td></tr>
+    <tr><td><code>=SUMMEWENN(C2:C20;"Lebensmittel";D2:D20)</code></td><td>Summe nur für eine Kategorie</td></tr>
+    <tr><td><code>=RUNDEN(B2*1,19;2)</code></td><td>Auf 2 Nachkommastellen runden</td></tr>
+    <tr><td><code>=HEUTE()</code></td><td>Heutiges Datum</td></tr>
+    <tr><td><code>=SVERWEIS("Brot";A2:B50;2;FALSCH)</code></td><td>In einer Liste nachschlagen</td></tr>
+    <tr><td><code>=RMZ(5%/12;60;-10000)</code></td><td>Monatsrate eines Kredits</td></tr>
+  </table>
+  <div class="box tip"><strong>Englische Formeln</strong>Wer Excel auf Englisch kennt: <code>=SUM(A1:A3)</code> funktioniert auch und wird automatisch zu <code>=SUMME(A1:A3)</code>.</div>
+</section>
+
+<section id="office" class="chapter-break">
+  <h2 class="chapter"><span class="num">7</span>Word- und Excel-Dateien</h2>
+  <p>Word-Dateien (<b>.docx</b>) und Excel-Dateien (<b>.xlsx</b>) öffnen Sie per Doppelklick oder über <span class="ui">Öffnen</span>. Sie können sie bearbeiten und wieder speichern – der Empfänger öffnet sie ganz normal in Word bzw. Excel.</p>
+  <div class="box warn"><strong>Grenzen</strong>WomText und WomTabelle sind bewusst einfach. Sehr aufwendige Dateien (Textfelder, Fußnoten, Diagramme, Pivot-Tabellen) werden nicht vollständig angezeigt – dann erscheint oben ein gelber Hinweis. Speichern Sie solche Dateien nach Änderungen am besten mit <span class="ui">Speichern unter</span> unter neuem Namen, damit das Original erhalten bleibt. Kopf- und Fußzeilen aus Word bleiben beim Speichern erhalten.</div>
+  <p>Sehr alte Dateien im Format <b>.doc</b> oder <b>.xls</b> (vor 2007) lassen sich nicht öffnen. Bitten Sie den Absender um eine .docx bzw. .xlsx-Datei.</p>
+</section>
+
+<section id="drucken" class="chapter-break">
+  <h2 class="chapter"><span class="num">8</span>Drucken und PDF</h2>
+  <ul>
+    <li><span class="ui">Drucken</span> (<kbd>Strg</kbd>+<kbd>P</kbd>) öffnet die gewohnte Druckerauswahl.</li>
+    <li><span class="ui">Als PDF</span> fragt nur noch nach dem Speicherort – praktisch für E-Mails an Behörden oder Vermieter.</li>
+    <li>In WomTabelle wird die ganze Tabelle gedruckt – oder nur der markierte Bereich. Breite Tabellen kommen automatisch quer aufs Blatt.</li>
+  </ul>
+</section>
+
+<section id="deinstallieren" class="chapter-break">
+  <h2 class="chapter"><span class="num">9</span>Deinstallieren</h2>
+  <p>Windows-Einstellungen → <span class="ui">Apps</span> → <span class="ui">Installierte Apps</span> → <b>WomOffice</b> → <span class="ui">Deinstallieren</span>. Ihre Dokumente werden dabei nie gelöscht.</p>
+</section>
+
+<section id="hilfe" class="chapter-break">
+  <h2 class="chapter"><span class="num">10</span>Hilfe bei Problemen</h2>
+  <table>
+    <tr><th>Problem</th><th>Lösung</th></tr>
+    <tr><td>„Speichern war nicht möglich“</td><td>Die Datei ist vermutlich noch in einem anderen Programm (z. B. Word, Excel oder als E-Mail-Anhang) geöffnet. Das andere Programm schließen oder mit <span class="ui">Speichern unter</span> einen neuen Namen wählen.</td></tr>
+    <tr><td>In der Zelle steht <code>#NAME?</code></td><td>Der Funktionsname ist falsch geschrieben. Über <span class="ui">fx</span> die Funktion auswählen.</td></tr>
+    <tr><td>In der Zelle steht <code>####</code></td><td>Die Spalte ist zu schmal – Doppelklick auf die Trennlinie oben.</td></tr>
+    <tr><td>Keine Rechtschreibprüfung</td><td>In Windows unter Einstellungen → Zeit und Sprache → Sprache „Deutsch“ mit Rechtschreibprüfung installieren.</td></tr>
+    <tr><td>Eine .docx öffnet sich nicht in WomText</td><td>Rechtsklick auf die Datei → Öffnen mit → Andere App auswählen → WomText → „Immer“.</td></tr>
+  </table>
+</section>
+
+<footer>
+  <img src="../src/Assets/logo-shield.png" alt="">
+  <div><b>WomText &amp; WomTabelle</b> · Briefe und Tabellen<br>Christian Pollak</div>
+</footer>
+
+</div>
+</body>
+</html>
