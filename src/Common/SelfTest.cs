@@ -77,7 +77,7 @@ public static class SelfTest
         var y = r.Page.Top;
         foreach (var b in back.Blocks.OfType<Paragraph>())
         {
-            if (new TextRange(b.ContentStart, b.ContentEnd).Text.Contains("Stadtwerke")) break;
+            if (new TextRange(b.ContentStart, b.ContentEnd).Text.Contains("Stadtwerke")) { y += b.Margin.Top; break; }
             y += b.Margin.Top + (double.IsNaN(b.LineHeight) ? 0 : b.LineHeight) + b.Margin.Bottom;
         }
         Check("Brief: Anschrift im Fenster", Math.Abs(y / Units.Mm - 57.7) < 1.5, $"{y / Units.Mm:0.0} mm");
@@ -92,7 +92,7 @@ public static class SelfTest
 
     static void TestRichDoc(string dir)
     {
-        var doc = new FlowDocument { FontFamily = new FontFamily("Calibri"), FontSize = Units.PtToDip(11) };
+        var doc = new FlowDocument { FontFamily = new FontFamily("Calibri"), FontSize = Units.PtToDip(11), TextAlignment = TextAlignment.Left };
         doc.Blocks.Add(new Paragraph(new Run("Überschrift")) { FontSize = Units.PtToDip(16), FontWeight = FontWeights.Bold, Tag = new ParaTag("Heading1") });
         var p = new Paragraph();
         p.Inlines.Add(new Run("normal "));
@@ -140,7 +140,7 @@ public static class SelfTest
         var f = Path.Combine(dir, "dokument.docx");
         DocxWriter.Save(doc, new PageSetup(), f, null);
         Check("Dokument gültig (OpenXML)", Validate(f) is var v && v.Length == 0, v);
-        var back = DocxReader.Load(f, out _);
+        var back = DocxReader.Load(f, out var rdr);
         var runs = AllRuns(back).ToList();
         Check("Fett", runs.Any(r => r.Text.Contains("fett") && r.FontWeight == FontWeights.Bold));
         Check("Kursiv", runs.Any(r => r.Text.Contains("kursiv") && r.FontStyle == FontStyles.Italic));
@@ -148,13 +148,16 @@ public static class SelfTest
         Check("Farbe + Textmarker", runs.Any(r => r.Text.Contains("rot") && r.Foreground is SolidColorBrush { Color: var c } && c == Colors.Red && r.Background != null));
         Check("Tabulator", runs.Any(r => r.Text.Contains('\t')));
         var lists = back.Blocks.OfType<List>().ToList();
+        Check("Linksbündig", back.Blocks.OfType<Paragraph>().First().TextAlignment == TextAlignment.Left);
         Check("Liste nummeriert", lists.Count == 1 && lists[0].MarkerStyle == TextMarkerStyle.Decimal && lists[0].ListItems.Count == 2, $"{lists.Count} Listen");
         Check("Unterliste", lists.Count == 1 && lists[0].ListItems.LastListItem!.Blocks.OfType<List>().Any(l => l.MarkerStyle == TextMarkerStyle.Disc));
         var tables = back.Blocks.OfType<Table>().ToList();
         Check("Tabelle 3×2", tables.Count == 1 && tables[0].RowGroups[0].Rows.Count == 3 && tables[0].RowGroups[0].Rows[0].Cells.Count == 2);
         Check("Zellfarbe", tables.Count == 1 && tables[0].RowGroups[0].Rows[0].Cells[1].Background != null);
         var imgs = AllParagraphsWith<InlineUIContainer>(back).ToList();
-        Check("Bild", imgs.Count == 1 && imgs[0].Child is System.Windows.Controls.Image { Width: > 79 and < 81 });
+        var allUi = back.Blocks.OfType<Paragraph>().SelectMany(x => x.Inlines.OfType<InlineUIContainer>()).ToList();
+        Check("Bild", imgs.Count == 1 && imgs[0].Child is System.Windows.Controls.Image { Width: > 79 and < 81 },
+            $"gefunden {imgs.Count} (direkt {allUi.Count}), Breite {(allUi.FirstOrDefault()?.Child as System.Windows.Controls.Image)?.Width}, Hinweise: {string.Join(", ", rdr.Unsupported)}");
         Check("Seitenumbruch", back.Blocks.OfType<Paragraph>().Any(x => x.BreakPageBefore));
         Check("Überschrift-Vorlage", back.Blocks.OfType<Paragraph>().Any(x => (x.Tag as ParaTag)?.Style == "Heading1"));
         Check("Zeilenabstand 1,5", back.Blocks.OfType<Paragraph>().Any(x => (x.Tag as ParaTag)?.LineAuto is > 1.49 and < 1.51));

@@ -31,7 +31,7 @@ public static class Letter
     public static (FlowDocument, PageSetup) Build(LetterData d)
     {
         var page = new PageSetup { Left = 25 * Mm, Right = 20 * Mm, Top = 15 * Mm, Bottom = 20 * Mm };
-        var doc = new FlowDocument { FontFamily = new FontFamily("Calibri"), FontSize = Units.PtToDip(11) };
+        var doc = new FlowDocument { FontFamily = new FontFamily("Calibri"), FontSize = Units.PtToDip(11), TextAlignment = TextAlignment.Left };
         var navy = new SolidColorBrush(Color.FromRgb(0x0E, 0x25, 0x46));
         var gray = new SolidColorBrush(Color.FromRgb(0x5B, 0x6B, 0x7D));
         double y = page.Top;

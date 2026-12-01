@@ -62,6 +62,7 @@ public partial class TextWindow : Window
         {
             FontFamily = new FontFamily("Calibri"),
             FontSize = Units.PtToDip(DefaultSizePt),
+            TextAlignment = TextAlignment.Left,
         };
         doc.Blocks.Add(new Paragraph { Margin = new Thickness(0, 0, 0, ParaAfter) });
         return doc;

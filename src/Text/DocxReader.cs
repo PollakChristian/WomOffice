@@ -206,7 +206,7 @@ public class DocxReader
         _defRun.SizePt ??= 10;
 
         var body = _main.Document?.Body;
-        var fd = new FlowDocument();
+        var fd = new FlowDocument { TextAlignment = TextAlignment.Left };
         var normal = _defRun.Over(Style(_defaultParaStyle).run);
         fd.FontFamily = new FontFamily(normal.Font ?? "Calibri");
         fd.FontSize = Units.PtToDip(normal.SizePt ?? 11);
@@ -401,7 +401,8 @@ public class DocxReader
     void AddToList(WpfParagraph para, int numId, int level, BlockCollection target)
     {
         level = Math.Clamp(level, 0, 8);
-        if (_lists.Count == 0 || _lists[0].NumId != numId)
+        // Oberste Ebene: neue Liste, wenn eine andere Nummerierung beginnt
+        if (_lists.Count == 0 || (level == 0 && _lists[0].NumId != numId))
         {
             _lists.Clear();
             var l = NewList(numId, 0);
@@ -409,6 +410,8 @@ public class DocxReader
             _lists.Add(new ListState { List = l, NumId = numId });
         }
         while (_lists.Count > level + 1) _lists.RemoveAt(_lists.Count - 1);
+        // Gleiche Ebene, aber andere Nummerierung → neue Unterliste
+        if (level > 0 && _lists.Count == level + 1 && _lists[level].NumId != numId) _lists.RemoveAt(level);
         while (_lists.Count < level + 1)
         {
             var top = _lists[^1].List;
