@@ -73,11 +73,14 @@ public partial class TextWindow : Window
     {
         _loading = true;
         _page = page;
-        doc.PagePadding = page.Padding;
+        // Seitenränder als Innenabstand des Eingabefelds – so beginnt der Cursor wie in Word mit Abstand zum Blattrand
+        doc.PagePadding = new Thickness(0);
         doc.Language = XmlLanguage.GetLanguage("de-DE");
         doc.TextAlignment = TextAlignment.Left;
         MarkPageBreaks(doc.Blocks);
         Editor.Document = doc;
+        doc.PagePadding = new Thickness(0);
+        Editor.Padding = page.Padding;
         PageBorder.Width = page.Width;
         Editor.MinHeight = page.Height;
         Editor.CaretPosition = doc.ContentStart.GetInsertionPosition(LogicalDirection.Forward);
