@@ -66,8 +66,8 @@ namespace WomOfficeSetup
         public const string Publisher = "Christian Pollak";
         public const string PayloadExe = "WomOffice.exe";
         public const string TextExe = "WomText.exe";
-        public const string TabelleExe = "WomTabelle.exe";
-        public static readonly string[] ProcessNames = { "WomText", "WomTabelle", "WomOffice" };
+        public const string TabelleExe = "WomCalc.exe";
+        public static readonly string[] ProcessNames = { "WomText", "WomCalc", "WomTabelle", "WomOffice" };
         public const string UninstallExe = "Deinstallieren.exe";
         public const string GuideFile = "Anleitung.html";
         public const string RegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\WomOffice";
@@ -84,10 +84,10 @@ namespace WomOfficeSetup
         static string Desktop => Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
 
         public static string StartMenuText => Path.Combine(Programs, "WomText.lnk");
-        public static string StartMenuTabelle => Path.Combine(Programs, "WomTabelle.lnk");
+        public static string StartMenuTabelle => Path.Combine(Programs, "WomCalc.lnk");
         public static string StartMenuGuideLink => Path.Combine(Programs, "WomOffice – Anleitung.lnk");
         public static string DesktopText => Path.Combine(Desktop, "WomText.lnk");
-        public static string DesktopTabelle => Path.Combine(Desktop, "WomTabelle.lnk");
+        public static string DesktopTabelle => Path.Combine(Desktop, "WomCalc.lnk");
 
         static string Reg(string name)
         {
@@ -129,7 +129,7 @@ namespace WomOfficeSetup
 
         static Process[] Running() => ProcessNames.SelectMany(Process.GetProcessesByName).ToArray();
 
-        /// <summary>Beendet laufende WomText-/WomTabelle-Fenster ohne Rückfrage (nur für /quiet).</summary>
+        /// <summary>Beendet laufende WomText-/WomCalc-Fenster ohne Rückfrage (nur für /quiet).</summary>
         public static void CloseRunningAppQuiet()
         {
             foreach (var p in Running())
@@ -222,7 +222,7 @@ namespace WomOfficeSetup
         {
             var procs = Running();
             if (procs.Length == 0) return true;
-            if (MessageBox.Show(owner, "WomText oder WomTabelle ist noch geöffnet und wird dafür geschlossen.\n\nBitte speichern Sie vorher Ihre Dokumente.",
+            if (MessageBox.Show(owner, "WomText oder WomCalc ist noch geöffnet und wird dafür geschlossen.\n\nBitte speichern Sie vorher Ihre Dokumente.",
                     title, MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK)
                 return false;
             foreach (var p in procs)
@@ -421,7 +421,7 @@ namespace WomOfficeSetup
             var y = S(26);
 #if UNINSTALLER
             var installed = Directory.Exists(_dir) && File.Exists(Path.Combine(_dir, Info.TextExe));
-            AddLabel(_pageMain, "WomText und WomTabelle von diesem PC entfernen?", _fHead, Ink, x, ref y, S(8));
+            AddLabel(_pageMain, "WomText und WomCalc von diesem PC entfernen?", _fHead, Ink, x, ref y, S(8));
             AddLabel(_pageMain, installed
                     ? "Die Programme und ihre Verknüpfungen werden entfernt. Ihre Briefe und Tabellen bleiben selbstverständlich erhalten."
                     : "WomOffice scheint nicht (mehr) installiert zu sein. Sie können trotzdem fortfahren, um Reste zu entfernen.",
@@ -433,11 +433,11 @@ namespace WomOfficeSetup
             var oldVersion = Info.InstalledVersion();
             AddLabel(_pageMain, oldVersion == null ? "Willkommen!" : "WomOffice aktualisieren", _fHead, Ink, x, ref y, S(8));
             AddLabel(_pageMain, oldVersion == null
-                    ? "Dieser Assistent installiert WomText (Briefe und Dokumente) und WomTabelle (Tabellen mit Formeln). Beide öffnen auch Word- und Excel-Dateien. Administratorrechte sind nicht nötig."
+                    ? "Dieser Assistent installiert WomText (Briefe und Dokumente) und WomCalc (Tabellen mit Formeln). Beide öffnen auch Word- und Excel-Dateien. Administratorrechte sind nicht nötig."
                     : $"WomOffice {oldVersion} ist bereits installiert und wird auf Version {Info.Version} gebracht. Ihre Einstellungen bleiben erhalten.",
                 _fText, InkSoft, x, ref y, S(14));
             _chkDesktop = AddCheck(_pageMain, "Verknüpfungen auf dem Desktop anlegen", oldVersion == null || File.Exists(Info.DesktopText), x, ref y, S(4));
-            _chkAssoc = AddCheck(_pageMain, "Word- und Excel-Dateien (.docx, .xlsx) mit WomText und WomTabelle öffnen", true, x, ref y, S(12));
+            _chkAssoc = AddCheck(_pageMain, "Word- und Excel-Dateien (.docx, .xlsx) mit WomText und WomCalc öffnen", true, x, ref y, S(12));
             AddLabel(_pageMain, "Installationsordner:  " + _dir, _fSmall, Steel, x, ref y, 0);
 #endif
             // --- Arbeitsseite
@@ -456,13 +456,13 @@ namespace WomOfficeSetup
             y = S(28);
 #if UNINSTALLER
             AddLabel(_pageDone, "WomOffice wurde entfernt.", _fHead, Ink, tx, ref y, S(8));
-            AddLabel(_pageDone, "Danke, dass Sie WomText und WomTabelle benutzt haben!", _fText, InkSoft, tx, ref y, 0);
+            AddLabel(_pageDone, "Danke, dass Sie WomText und WomCalc benutzt haben!", _fText, InkSoft, tx, ref y, 0);
 #else
-            AddLabel(_pageDone, "WomText und WomTabelle sind bereit!", _fHead, Ink, tx, ref y, S(8));
+            AddLabel(_pageDone, "WomText und WomCalc sind bereit!", _fHead, Ink, tx, ref y, S(8));
             AddLabel(_pageDone, "Sie finden beide Programme ab jetzt im Startmenü. Word- und Excel-Dateien öffnen Sie einfach per Doppelklick.",
                 _fText, InkSoft, tx, ref y, S(14));
             _chkStart = AddCheck(_pageDone, "WomText jetzt starten", oldVersion == null, tx, ref y, S(4));
-            _chkStartTab = AddCheck(_pageDone, "WomTabelle jetzt starten", false, tx, ref y, S(4));
+            _chkStartTab = AddCheck(_pageDone, "WomCalc jetzt starten", false, tx, ref y, S(4));
             _chkGuide = AddCheck(_pageDone, "Anleitung öffnen", oldVersion == null, tx, ref y, 0);
 #endif
             // --- Knöpfe
@@ -659,7 +659,7 @@ namespace WomOfficeSetup
             foreach (var n in names)
             {
                 var name = n.Substring("payload/".Length);
-                // Das Programm wird zweimal abgelegt: als WomText.exe und als WomTabelle.exe
+                // Das Programm wird zweimal abgelegt: als WomText.exe und als WomCalc.exe
                 var targets = name == Info.PayloadExe ? new[] { Info.TextExe, Info.TabelleExe } : new[] { name };
                 foreach (var t in targets)
                 {
@@ -681,13 +681,17 @@ namespace WomOfficeSetup
                 }
             }
 
+            // Frühere Testversion hieß „WomTabelle“ – Reste entfernen
+            foreach (var old in new[] { Path.Combine(dir, "WomTabelle.exe"), Info.StartMenuTabelle.Replace("WomCalc", "WomTabelle"), Info.DesktopTabelle.Replace("WomCalc", "WomTabelle") })
+                Info.TryDelete(old);
+
             Report(p, 86, "Verknüpfungen werden angelegt …");
             var text = Path.Combine(dir, Info.TextExe);
             var tab = Path.Combine(dir, Info.TabelleExe);
             Info.CreateShortcut(Info.StartMenuText, text, "Briefe und Dokumente schreiben", text);
             Info.CreateShortcut(Info.StartMenuTabelle, tab, "Tabellen mit Formeln", tab);
             var guide = Path.Combine(dir, Info.GuideFile);
-            if (File.Exists(guide)) Info.CreateShortcut(Info.StartMenuGuideLink, guide, "Anleitung zu WomText und WomTabelle");
+            if (File.Exists(guide)) Info.CreateShortcut(Info.StartMenuGuideLink, guide, "Anleitung zu WomText und WomCalc");
             if (desktop)
             {
                 Info.CreateShortcut(Info.DesktopText, text, "Briefe und Dokumente schreiben", text);
@@ -701,7 +705,7 @@ namespace WomOfficeSetup
             Report(p, 96, "WomOffice wird in Windows eingetragen …");
             using (var k = Registry.CurrentUser.CreateSubKey(Info.RegKey))
             {
-                k.SetValue("DisplayName", "WomOffice (WomText und WomTabelle)");
+                k.SetValue("DisplayName", "WomOffice (WomText und WomCalc)");
                 k.SetValue("DisplayVersion", Info.Version);
                 k.SetValue("Publisher", Info.Publisher);
                 k.SetValue("DisplayIcon", text + ",0");
@@ -764,7 +768,7 @@ namespace WomOfficeSetup
     // ===================================================================== Dateitypen
 
     /// <summary>
-    /// Meldet WomText (.docx, .rtf) und WomTabelle (.xlsx, .csv) für den Benutzer an: „Öffnen mit“, Symbol,
+    /// Meldet WomText (.docx, .rtf) und WomCalc (.xlsx, .csv) für den Benutzer an: „Öffnen mit“, Symbol,
     /// Eintrag unter Einstellungen › Apps › Standard-Apps. Mit makeDefault werden sie Standard, sofern der
     /// Benutzer noch nichts anderes ausgewählt hat (Windows lässt eine bewusste Wahl unangetastet).
     /// </summary>

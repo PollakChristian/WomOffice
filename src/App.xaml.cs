@@ -9,10 +9,10 @@ namespace WomOffice;
 
 public partial class App : Application
 {
-    /// <summary>true = WomTabelle, false = WomText (entscheidet sich beim Start und bleibt für den Prozess gleich).</summary>
+    /// <summary>true = WomCalc, false = WomText (entscheidet sich beim Start und bleibt für den Prozess gleich).</summary>
     public static bool IsTabelle { get; private set; }
 
-    public static string AppName => IsTabelle ? "WomTabelle" : "WomText";
+    public static string AppName => IsTabelle ? "WomCalc" : "WomText";
 
     static readonly string[] TabelleEndungen = { ".xlsx", ".xlsm", ".csv", ".xls", ".ods" };
 
@@ -44,9 +44,9 @@ public partial class App : Application
         var file = args.FirstOrDefault(a => !a.StartsWith('/'));
         var exe = Path.GetFileNameWithoutExtension(Environment.ProcessPath ?? "") ?? "";
 
-        if (args.Any(a => a.Equals("/tabelle", StringComparison.OrdinalIgnoreCase))) IsTabelle = true;
+        if (args.Any(a => a.Equals("/calc", StringComparison.OrdinalIgnoreCase) || a.Equals("/tabelle", StringComparison.OrdinalIgnoreCase))) IsTabelle = true;
         else if (args.Any(a => a.Equals("/text", StringComparison.OrdinalIgnoreCase))) IsTabelle = false;
-        else if (exe.Contains("Tabelle", StringComparison.OrdinalIgnoreCase)) IsTabelle = true;
+        else if (exe.Contains("Calc", StringComparison.OrdinalIgnoreCase) || exe.Contains("Tabelle", StringComparison.OrdinalIgnoreCase)) IsTabelle = true;
         else if (exe.Contains("Text", StringComparison.OrdinalIgnoreCase)) IsTabelle = false;
         else if (file != null) IsTabelle = TabelleEndungen.Contains(Path.GetExtension(file).ToLowerInvariant());
 

@@ -2,8 +2,8 @@
   <!--
     Ein Programm, zwei Gesichter: Das Setup legt die exe zweimal ab –
       WomText.exe     Textverarbeitung (Briefe, .docx/.rtf/.txt)
-      WomTabelle.exe  Tabellenkalkulation (Formeln, .xlsx/.csv)
-    Welche Oberfläche startet, entscheidet der Dateiname (oder /text bzw. /tabelle).
+      WomCalc.exe  Tabellenkalkulation (Formeln, .xlsx/.csv)
+    Welche Oberfläche startet, entscheidet der Dateiname (oder /text bzw. /calc).
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -19,7 +19,7 @@
     <Version>1.0.0</Version>
     <Company>Christian Pollak</Company>
     <Product>WomOffice</Product>
-    <Description>WomText und WomTabelle – Briefe und Tabellen</Description>
+    <Description>WomText und WomCalc – Briefe und Tabellen</Description>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>

@@ -1322,7 +1322,7 @@ public class SheetGrid : Canvas
         {
             if (_clip != null && _clip.Text == text)
             {
-                // Aus WomTabelle selbst: mit Formeln und Formaten
+                // Aus WomCalc selbst: mit Formeln und Formaten
                 var src = _clip.Sheet.Range(_clip.R1, _clip.C1, _clip.R2, _clip.C2);
                 int h = _clip.R2 - _clip.R1 + 1, w = _clip.C2 - _clip.C1 + 1;
                 // Mehrere Zielzellen markiert und Quelle ist eine Zelle → in alle einfügen

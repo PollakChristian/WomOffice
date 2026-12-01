@@ -1,22 +1,22 @@
-# WomOffice – WomText & WomTabelle
+# WomOffice – WomText & WomCalc
 
 Zwei schlanke Windows-Programme im Stil von WomMail (WPF / .NET 8):
 
-| | WomText | WomTabelle |
+| | WomText | WomCalc |
 |---|---|---|
 | Ersetzt | Word | Excel |
 | Dateien | .docx, .rtf, .txt | .xlsx, .xlsm, .csv |
 | Besonderes | Brief-Assistent DIN 5008 (Fensterkuvert), Rechtschreibprüfung | Formeln auf Deutsch (`=SUMME(A1:A3;2,5)`), Ausfüllkästchen, Σ-Summe |
 
-Beide sind **eine** exe (`WomOffice.exe`); das Setup legt sie als `WomText.exe` und `WomTabelle.exe` ab,
-der Dateiname entscheidet über die Oberfläche (alternativ `/text` bzw. `/tabelle`).
+Beide sind **eine** exe (`WomOffice.exe`); das Setup legt sie als `WomText.exe` und `WomCalc.exe` ab,
+der Dateiname entscheidet über die Oberfläche (alternativ `/text` bzw. `/calc`).
 
 ## Funktionen (bewusst nur das, was Privatleute brauchen)
 **WomText:** Neu, Brief, Öffnen/Zuletzt, Speichern (docx/rtf/txt), Drucken, Als PDF · Rückgängig · Absatzarten (Titel, Überschrift 1–3) ·
 Schriftart/-größe, fett/kursiv/unterstrichen, Farbe, Textmarker · Ausrichtung · Aufzählung/Nummerierung, Einzug, Zeilenabstand ·
 Bild, Tabelle (Raster-Auswahl, Zeilen/Spalten per Rechtsklick), Seitenumbruch (Strg+Enter), Datum · Suchen & Ersetzen · Wörter/Zeichen.
 
-**WomTabelle:** Neu, Öffnen/Zuletzt, Speichern (xlsx/csv), Drucken/PDF (quer bei breiten Tabellen) · Rückgängig (40 Schritte) ·
+**WomCalc:** Neu, Öffnen/Zuletzt, Speichern (xlsx/csv), Drucken/PDF (quer bei breiten Tabellen) · Rückgängig (40 Schritte) ·
 Kopieren/Einfügen (auch von/nach Excel) · Schrift, Farben, Ausrichtung, Umbruch, Zellen verbinden, Rahmen ·
 Zahlenformate (Euro, Prozent, Datum …), Nachkommastellen · Σ Summe, Funktionsliste mit Hilfe (85 Funktionen) ·
 Sortieren, Zeilen/Spalten einfügen/löschen, Spaltenbreite ziehen/anpassen · mehrere Blätter · Suchen · Summe/Mittelwert der Auswahl.

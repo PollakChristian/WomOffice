@@ -86,7 +86,7 @@ public partial class TabelleWindow : Window
     {
         var name = _path == null ? "Neue Tabelle" : Path.GetFileName(_path);
         DocTitle.Text = name + (_dirty ? "  •  geändert" : "");
-        Title = name + " – WomTabelle";
+        Title = name + " – WomCalc";
     }
 
     bool ConfirmDiscard()
@@ -124,7 +124,7 @@ public partial class TabelleWindow : Window
         var ext = Path.GetExtension(file).ToLowerInvariant();
         if (ext is ".xls" or ".ods")
         {
-            Ui.Error(this, $"Das Format „{ext}“ kann WomTabelle leider nicht öffnen.\n\n" +
+            Ui.Error(this, $"Das Format „{ext}“ kann WomCalc leider nicht öffnen.\n\n" +
                 "Tipp: Öffnen Sie die Datei einmal in Excel oder LibreOffice und speichern Sie sie als „Excel-Arbeitsmappe (.xlsx)“.");
             return;
         }
@@ -165,7 +165,7 @@ public partial class TabelleWindow : Window
             var pivots = parts.Any(p => p.PivotTableParts.Any());
             if (charts || pivots)
                 ShowInfo("Hinweis: Diese Datei enthält " + (charts && pivots ? "Diagramme und Pivot-Tabellen" : charts ? "Diagramme" : "Pivot-Tabellen") +
-                    ". WomTabelle zeigt sie nicht an und kann sie beim Speichern nicht erhalten. Speichern Sie Änderungen am besten mit „Speichern unter“ unter einem neuen Namen.");
+                    ". WomCalc zeigt sie nicht an und kann sie beim Speichern nicht erhalten. Speichern Sie Änderungen am besten mit „Speichern unter“ unter einem neuen Namen.");
         }
         catch { }
     }
