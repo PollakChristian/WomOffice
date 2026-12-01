@@ -688,14 +688,18 @@ namespace WomOfficeSetup
             Report(p, 86, "Verknüpfungen werden angelegt …");
             var text = Path.Combine(dir, Info.TextExe);
             var tab = Path.Combine(dir, Info.TabelleExe);
-            Info.CreateShortcut(Info.StartMenuText, text, "Briefe und Dokumente schreiben", text);
-            Info.CreateShortcut(Info.StartMenuTabelle, tab, "Tabellen mit Formeln", tab);
+            // Beide exe-Dateien sind identisch – das jeweilige Symbol kommt aus der eigenen .ico-Datei
+            var icoText = File.Exists(Path.Combine(dir, "text.ico")) ? Path.Combine(dir, "text.ico") : text;
+            var icoTab = File.Exists(Path.Combine(dir, "tabelle.ico")) ? Path.Combine(dir, "tabelle.ico") : tab;
+            Info.CreateShortcut(Info.StartMenuText, text, "Briefe und Dokumente schreiben", icoText);
+            Info.CreateShortcut(Info.StartMenuTabelle, tab, "Tabellen mit Formeln", icoTab);
             var guide = Path.Combine(dir, Info.GuideFile);
             if (File.Exists(guide)) Info.CreateShortcut(Info.StartMenuGuideLink, guide, "Anleitung zu WomText und WomCalc");
             if (desktop)
             {
-                Info.CreateShortcut(Info.DesktopText, text, "Briefe und Dokumente schreiben", text);
-                Info.CreateShortcut(Info.DesktopTabelle, tab, "Tabellen mit Formeln", tab);
+                Info.TryDelete(Info.DesktopText); Info.TryDelete(Info.DesktopTabelle);   // neu anlegen, damit Windows das Symbol auffrischt
+                Info.CreateShortcut(Info.DesktopText, text, "Briefe und Dokumente schreiben", icoText);
+                Info.CreateShortcut(Info.DesktopTabelle, tab, "Tabellen mit Formeln", icoTab);
             }
             else { Info.TryDelete(Info.DesktopText); Info.TryDelete(Info.DesktopTabelle); }
 
@@ -708,7 +712,7 @@ namespace WomOfficeSetup
                 k.SetValue("DisplayName", "WomOffice (WomText und WomCalc)");
                 k.SetValue("DisplayVersion", Info.Version);
                 k.SetValue("Publisher", Info.Publisher);
-                k.SetValue("DisplayIcon", text + ",0");
+                k.SetValue("DisplayIcon", icoText);
                 k.SetValue("InstallLocation", dir);
                 k.SetValue("UninstallString", "\"" + Path.Combine(dir, Info.UninstallExe) + "\"");
                 k.SetValue("QuietUninstallString", "\"" + Path.Combine(dir, Info.UninstallExe) + "\" /quiet");
@@ -810,7 +814,7 @@ namespace WomOfficeSetup
                 {
                     cap.SetValue("ApplicationName", appName);
                     cap.SetValue("ApplicationDescription", type == "Dokument" ? "Briefe und Dokumente schreiben" : "Tabellen mit Formeln");
-                    cap.SetValue("ApplicationIcon", exePath + ",0");
+                    cap.SetValue("ApplicationIcon", icon);
                     using (var fa = cap.CreateSubKey("FileAssociations")) foreach (var e in exts) fa.SetValue(e, progId);
                 }
                 using (var reg = hkcu.CreateSubKey(@"Software\RegisteredApplications")) reg.SetValue(appName, capPath);
