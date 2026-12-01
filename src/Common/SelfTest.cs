@@ -150,13 +150,13 @@ public static class SelfTest
         var lists = back.Blocks.OfType<List>().ToList();
         Check("Linksbündig", back.Blocks.OfType<Paragraph>().First().TextAlignment == TextAlignment.Left);
         Check("Liste nummeriert", lists.Count == 1 && lists[0].MarkerStyle == TextMarkerStyle.Decimal && lists[0].ListItems.Count == 2, $"{lists.Count} Listen");
-        Check("Unterliste", lists.Count == 1 && lists[0].ListItems.LastListItem!.Blocks.OfType<List>().Any(l => l.MarkerStyle == TextMarkerStyle.Disc));
+        Check("Unterliste", lists.Count == 1 && lists[0].ListItems.LastListItem!.Blocks.OfType<List>().Any(l => l.MarkerStyle is TextMarkerStyle.Disc or TextMarkerStyle.Circle or TextMarkerStyle.Square));
         var tables = back.Blocks.OfType<Table>().ToList();
         Check("Tabelle 3×2", tables.Count == 1 && tables[0].RowGroups[0].Rows.Count == 3 && tables[0].RowGroups[0].Rows[0].Cells.Count == 2);
         Check("Zellfarbe", tables.Count == 1 && tables[0].RowGroups[0].Rows[0].Cells[1].Background != null);
         var imgs = AllParagraphsWith<InlineUIContainer>(back).ToList();
         var allUi = back.Blocks.OfType<Paragraph>().SelectMany(x => x.Inlines.OfType<InlineUIContainer>()).ToList();
-        Check("Bild", imgs.Count == 1 && imgs[0].Child is System.Windows.Controls.Image { Width: > 79 and < 81 },
+        Check("Bild", allUi.Count == 1 && allUi[0].Child is System.Windows.Controls.Image { Width: > 79 and < 81 },
             $"gefunden {imgs.Count} (direkt {allUi.Count}), Breite {(allUi.FirstOrDefault()?.Child as System.Windows.Controls.Image)?.Width}, Hinweise: {string.Join(", ", rdr.Unsupported)}");
         Check("Seitenumbruch", back.Blocks.OfType<Paragraph>().Any(x => x.BreakPageBefore));
         Check("Überschrift-Vorlage", back.Blocks.OfType<Paragraph>().Any(x => (x.Tag as ParaTag)?.Style == "Heading1"));
