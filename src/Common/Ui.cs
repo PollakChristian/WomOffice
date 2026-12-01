@@ -15,6 +15,23 @@ public static class Ui
     public static ImageSource AppIcon(bool tabelle) =>
         BitmapFrame.Create(new Uri($"pack://application:,,,/Assets/{(tabelle ? "tabelle" : "text")}.ico"));
 
+    /// <summary>
+    /// Passt das Fenster an den Bildschirm an (Titelleiste immer sichtbar) und startet es maximiert.
+    /// Beim Verkleinern hat es dann eine Größe, die auf den Bildschirm passt.
+    /// </summary>
+    public static void FitToScreen(Window w, bool maximize)
+    {
+        var wa = SystemParameters.WorkArea;
+        w.WindowStartupLocation = WindowStartupLocation.Manual;
+        w.MinWidth = Math.Min(w.MinWidth, wa.Width);
+        w.MinHeight = Math.Min(w.MinHeight, wa.Height);
+        w.Width = Math.Max(w.MinWidth, Math.Min(w.Width, wa.Width - 40));
+        w.Height = Math.Max(w.MinHeight, Math.Min(w.Height, wa.Height - 40));
+        w.Left = wa.Left + Math.Max(0, (wa.Width - w.Width) / 2);
+        w.Top = wa.Top + Math.Max(0, (wa.Height - w.Height) / 2);
+        if (maximize) w.WindowState = WindowState.Maximized;
+    }
+
     public static void Info(Window owner, string text) =>
         MessageBox.Show(owner, text, App.AppName, MessageBoxButton.OK, MessageBoxImage.Information);
 

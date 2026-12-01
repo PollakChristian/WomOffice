@@ -29,6 +29,7 @@ public partial class TabelleWindow : Window
     {
         InitializeComponent();
         Icon = Ui.AppIcon(true);
+        Ui.FitToScreen(this, maximize: true);
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
         foreach (var f in Fonts) FontBox.Items.Add(f);

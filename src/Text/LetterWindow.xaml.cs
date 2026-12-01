@@ -10,6 +10,7 @@ public partial class LetterWindow : Window
     public LetterWindow()
     {
         InitializeComponent();
+        MaxHeight = SystemParameters.WorkArea.Height;
         var s = Settings.Current;
         AName.Text = s.Absender.Name;
         AStrasse.Text = s.Absender.Strasse;

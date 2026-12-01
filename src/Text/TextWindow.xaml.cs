@@ -32,6 +32,7 @@ public partial class TextWindow : Window
     {
         InitializeComponent();
         Icon = Ui.AppIcon(false);
+        Ui.FitToScreen(this, maximize: true);
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
         var installed = Fonts.SystemFontFamilies.Select(f => f.Source).ToHashSet(StringComparer.OrdinalIgnoreCase);

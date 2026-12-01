@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Neuer Brief" Width="760" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="{StaticResource Card}">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
   <StackPanel>
     <Border Background="{StaticResource SidebarBg}" Padding="22,14">
       <StackPanel>
@@ -105,4 +106,5 @@
       </StackPanel>
     </Border>
   </StackPanel>
+  </ScrollViewer>
 </Window>
