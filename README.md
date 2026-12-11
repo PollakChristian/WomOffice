@@ -5,6 +5,13 @@ mit genau den Funktionen, die man im Alltag braucht.
 
 **[⬇ Neueste Version herunterladen](../../releases/latest)** · aktuell **1.1.0** · Website: [it-pollak.com](https://www.it-pollak.com/programme/womoffice.html)
 
+## Neu in Version 1.1.0
+
+- **Automatische Updates:** WomText und WomCalc suchen beim Start (höchstens einmal am Tag) nach einer neuen Version und installieren sie nach Rückfrage. Von Hand: Knopf **„Zuletzt geöffnet“ → „Nach Updates suchen“**
+- Vor dem Update werden Sie gebeten, offene Dokumente zu speichern – es wird nichts ohne Rückfrage geschlossen
+- Updates sind digital signiert und werden vor der Installation geprüft. Verknüpfungen und Dateizuordnungen bleiben erhalten
+- Wer 1.0.0 hat, installiert 1.1.0 einmal von Hand. Danach kommen alle Versionen automatisch
+
 | | WomText | WomCalc |
 |---|---|---|
 | Ersetzt | Word | Excel |
@@ -26,15 +33,15 @@ Sortieren, Zeilen/Spalten einfügen/löschen, Spaltenbreite ziehen/anpassen · m
 
 ## Installation
 
-1. Unter **[Releases](../../releases/latest)** das passende Setup herunterladen:
-   - `WomOffice-Setup-x64.exe` – normale PCs (Intel/AMD)
-   - `WomOffice-Setup-arm64.exe` – ARM-Geräte (Snapdragon, Parallels auf dem Mac)
+1. Das passende Setup herunterladen (unter **[Releases](../../releases/latest)** oder direkt von der Website):
+   - `WomOffice-Setup-x64.exe` – normale PCs (Intel/AMD) · [neueste Version](https://www.it-pollak.com/updates/neueste.php?p=womoffice)
+   - `WomOffice-Setup-arm64.exe` – ARM-Geräte (Snapdragon, Parallels auf dem Mac) · [neueste Version](https://www.it-pollak.com/updates/neueste.php?p=womoffice&a=arm64)
 2. Setup starten und den Anweisungen folgen. Erscheint „Der Computer wurde durch Windows geschützt“, auf **Weitere Informationen → Trotzdem ausführen** klicken (das Programm ist noch nicht digital signiert).
 3. Fertig – **WomText** und **WomCalc** stehen im Startmenü (und auf Wunsch auf dem Desktop). Auf Wunsch öffnen sich .docx-, .rtf-, .xlsx- und .csv-Dateien per Doppelklick damit.
 
 Das Setup installiert ohne Administratorrechte nur für den angemeldeten Benutzer nach `%LOCALAPPDATA%\Programs\WomOffice` und trägt WomOffice unter *Einstellungen → Apps* ein. Es ist keine .NET-Installation nötig.
 
-**Aktualisieren:** Einfach das Setup der neuen Version starten – Einstellungen und zuletzt geöffnete Dateien bleiben erhalten.
+**Aktualisieren:** geschieht ab Version 1.1.0 automatisch. Beim Start wird höchstens einmal am Tag nach einer neuen Version gesucht; gibt es eine, fragt WomText bzw. WomCalc nach, lädt sie herunter, installiert sie und startet neu. Von Hand: Knopf **„Zuletzt geöffnet“ → „Nach Updates suchen“** – dort lässt sich die automatische Suche auch abschalten. Einstellungen, zuletzt geöffnete Dateien, Verknüpfungen und Dateizuordnungen bleiben erhalten. Alternativ einfach das Setup der neuen Version starten.
 
 **Stille Installation (für IT-Betreuer):** `WomOffice-Setup-x64.exe /quiet` installiert ohne Fenster; `/nodesktop` lässt die Desktop-Verknüpfungen weg, `/noassoc` meldet keine Dateitypen an. `Deinstallieren.exe /quiet` entfernt WomOffice ohne Rückfrage, `/removedata` löscht zusätzlich die Einstellungen.
 
@@ -44,8 +51,9 @@ Eine bebilderte Anleitung (`Anleitung.pdf`) liegt jedem Release bei.
 
 ## Wo liegen die Daten?
 
-- **Ihre Dokumente** speichern Sie selbst, wo Sie möchten – WomOffice legt keine Kopien an und sendet nichts ins Internet.
-- **Einstellungen** und die Liste zuletzt geöffneter Dateien: `%APPDATA%\WomOffice`.
+- **Ihre Dokumente** speichern Sie selbst, wo Sie möchten – WomOffice legt keine Kopien an und schickt sie nirgendwohin.
+- **Einstellungen** und die Liste zuletzt geöffneter Dateien: `%APPDATA%\WomOffice`, die Update-Einstellung in `update.json` im selben Ordner.
+- **Update-Prüfung:** Die einzige Internetverbindung ist der Abruf von `https://www.it-pollak.com/updates/womoffice/version.json` (höchstens einmal am Tag) und gegebenenfalls des neuen Setups. Dabei werden keine Angaben zu Ihnen, Ihrem PC oder Ihren Dokumenten mitgeschickt – der Server sieht nur, wie bei jedem Webseiten-Abruf, die IP-Adresse.
 
 ## Technik
 - `.docx`: eigener Leser/Schreiber auf Basis von DocumentFormat.OpenXml (`src/Text/Docx*.cs`). Beim Speichern einer geöffneten
@@ -59,8 +67,18 @@ Eine bebilderte Anleitung (`Anleitung.pdf`) liegt jedem Release bei.
 ```bash
 DOTNET=/pfad/zu/dotnet ./build.sh          # dist/WomOffice-Setup-x64.exe, -arm64.exe, Anleitung.html/.pdf
 ```
-Setup: `WomOffice-Setup.exe [/quiet] [/nodesktop] [/noassoc]`, Deinstallation `Deinstallieren.exe [/quiet] [/removedata]`.
+Setup: `WomOffice-Setup.exe [/quiet] [/nodesktop] [/noassoc] [/update …]`, Deinstallation `Deinstallieren.exe [/quiet] [/removedata]`.
 Ohne Administratorrechte nach `%LOCALAPPDATA%\Programs\WomOffice`; Dateitypen werden für den Benutzer (HKCU) angemeldet.
+
+## Neue Version veröffentlichen (automatische Updates)
+1. `<Version>` in `src/WomOffice.csproj` erhöhen.
+2. `DOTNET=/pfad/zu/dotnet ./veroeffentlichen.sh "Was ist neu"` – baut, signiert `version.json` mit `~/.wom-update/privat.pem`
+   und lädt Setups und `version.json` per SFTP nach `it-pollak.com/updates/womoffice/` (`--probe` = nur vorbereiten).
+3. Release auf GitHub anlegen (Setups + Anleitung.pdf).
+
+Ablauf beim Benutzer (`src/Common/Aktualisierung.cs`): Signatur prüfen (ECDSA P-256, öffentlicher Schlüssel im Code) → neuere Version?
+→ Rückfrage → passendes Setup (x64/arm64) laden → SHA-256 prüfen → `WomOffice-Setup-<Version>-<arch>.exe /update /pid <PID> /start <WomText|WomCalc>.exe`.
+Das Setup wartet, bis alle WomText-/WomCalc-Fenster geschlossen sind (beendet nichts ohne Rückfrage), installiert still und startet das Programm neu.
 
 ## Selbsttest (Entwicklung)
 `test/Selbsttest.cmd` in Windows doppelklicken – prüft docx/xlsx lesen+schreiben, Brief, Formeln und Druckaufbau ohne Oberfläche
@@ -72,13 +90,3 @@ Ohne Administratorrechte nach `%LOCALAPPDATA%\Programs\WomOffice`; Dateitypen we
 
 Verwendete Bibliotheken: [ClosedXML](https://github.com/ClosedXML/ClosedXML) und [Open XML SDK](https://github.com/dotnet/Open-XML-SDK) (beide MIT-Lizenz).
 
-## Automatische Updates
-
-WomOffice sucht beim Start höchstens einmal am Tag nach einer neuen Version (von Hand: Knopf „Zuletzt geöffnet“ → „Nach Updates suchen“).
-Die Datei `https://www.it-pollak.com/updates/womoffice/version.json` ist mit `~/.wom-update/privat.pem` signiert,
-und das Programm akzeptiert nur Updates mit gültiger Signatur und passender SHA-256-Prüfsumme. Nach der Bestätigung durch den Benutzer startet
-`WomOffice-Setup-<Version>-<arch>.exe /update /pid <PID> /start <Programm.exe>`. Das Setup wartet, bis alle Fenster geschlossen sind
-(beendet nichts ohne Rückfrage), installiert still und startet das Programm neu.
-
-Neue Version verteilen: `<Version>` in `src/WomOffice.csproj` erhöhen, dann `DOTNET=… ./veroeffentlichen.sh "Was ist neu"` ausführen
-(baut, signiert, lädt per SFTP zu Strato hoch; `--probe` = nur vorbereiten). Den privaten Schlüssel unbedingt sichern.
