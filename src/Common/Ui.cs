@@ -136,6 +136,13 @@ public static class Ui
             mi.Click += (_, _) => open(f);
             menu.Items.Add(mi);
         }
+        menu.Items.Add(new Separator());
+        var upd = new MenuItem { Header = $"Nach Updates suchen (installiert: {Aktualisierung.AktuellText})" };
+        upd.Click += async (_, _) => await Aktualisierung.SuchenAsync(Window.GetWindow(anchor));
+        menu.Items.Add(upd);
+        var auto = new MenuItem { Header = "Automatisch nach Updates suchen", IsCheckable = true, IsChecked = Aktualisierung.Zustand.Laden().Automatisch };
+        auto.Click += (_, _) => { var z = Aktualisierung.Zustand.Laden(); z.Automatisch = auto.IsChecked; z.Speichern(); };
+        menu.Items.Add(auto);
         menu.IsOpen = true;
     }
 }

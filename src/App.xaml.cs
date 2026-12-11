@@ -52,6 +52,7 @@ public partial class App : Application
 
         Window w = IsTabelle ? new TabelleWindow(file) : new TextWindow(file);
         w.Show();
+        _ = Aktualisierung.BeimStartAsync(w);
     }
 
     static void OnError(object sender, DispatcherUnhandledExceptionEventArgs e)

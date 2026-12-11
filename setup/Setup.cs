@@ -39,6 +39,30 @@ namespace WomOfficeSetup
             }
 #else
             var dir = Info.InstalledDir() ?? Info.DefaultDir;
+            if (Info.HasArg(args, "/update"))
+            {
+                // Automatisches Update aus WomOffice heraus:  WomOffice-Setup.exe /update /pid <Prozess-ID> /start <Programm.exe>
+                // Wartet, bis das Programm beendet ist, installiert still und startet es wieder.
+                var start = Info.ArgValue(args, "/start");
+                if (string.IsNullOrEmpty(start) || start.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
+                    !start.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) start = Info.TextExe;
+                try
+                {
+                    if (!Info.WaitForApp(args)) return 1; // Benutzer hat abgebrochen – alte Version bleibt
+                    SetupForm.Install(dir, null, File.Exists(Info.DesktopText) || File.Exists(Info.DesktopTabelle), false);
+                    Info.Log("Update abgeschlossen: " + dir + " (Version " + Info.Version + ")");
+                }
+                catch (Exception ex)
+                {
+                    Info.Log("FEHLER beim Update: " + ex);
+                    MessageBox.Show("Das Update von WomOffice konnte nicht installiert werden:\n\n" + ex.Message +
+                                    "\n\nIhre Daten sind davon nicht betroffen. Bitte starten Sie den PC neu und versuchen Sie es noch einmal.",
+                        "WomOffice-Update", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                var exe = Path.Combine(dir, start);
+                try { if (File.Exists(exe)) Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = dir, UseShellExecute = true }); } catch { }
+                return 0;
+            }
             if (quiet)
             {
                 try
@@ -141,6 +165,33 @@ namespace WomOfficeSetup
                 }
                 catch { }
             }
+        }
+
+        public static string ArgValue(string[] args, string name)
+        {
+            var i = Array.FindIndex(args, a => a.Equals(name, StringComparison.OrdinalIgnoreCase));
+            return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+        }
+
+        /// <summary>Für /update: auf das Ende des aufrufenden Programms warten (max. 3 Minuten). Laufen danach noch
+        /// weitere Fenster, wird der Benutzer gebeten, sie zu schließen (nichts wird ohne Rückfrage beendet).</summary>
+        /// <returns>false = Benutzer hat abgebrochen</returns>
+        public static bool WaitForApp(string[] args)
+        {
+            if (int.TryParse(ArgValue(args, "/pid"), out var pid))
+            {
+                try { using (var p = Process.GetProcessById(pid)) p.WaitForExit(180000); }
+                catch (ArgumentException) { } // schon beendet
+            }
+            for (var i = 0; i < 20 && Running().Length > 0; i++) Thread.Sleep(500);
+            while (Running().Length > 0)
+            {
+                if (MessageBox.Show("WomOffice ist noch in einem anderen Fenster geöffnet.\n\nBitte speichern und schließen Sie alle Fenster von WomOffice und klicken Sie dann auf „Wiederholen“.",
+                        "WomOffice-Update", MessageBoxButtons.RetryCancel, MessageBoxIcon.Information) != DialogResult.Retry)
+                    return false;
+            }
+            Thread.Sleep(500); // Windows gibt die Datei-Sperren manchmal einen Moment später frei
+            return true;
         }
 
         /// <returns>true = hier weitermachen; false = die TEMP-Kopie hat übernommen (childExit = deren Exit-Code bei /quiet)</returns>
