@@ -16,7 +16,7 @@
     <AssemblyName>WomOffice</AssemblyName>
     <RootNamespace>WomOffice</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Company>Christian Pollak</Company>
     <Product>WomOffice</Product>
     <Description>WomText und WomCalc – Briefe und Tabellen</Description>
