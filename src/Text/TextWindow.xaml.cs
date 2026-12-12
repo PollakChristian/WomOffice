@@ -105,7 +105,7 @@ public partial class TextWindow : Window
     {
         var name = _path == null ? "Neues Dokument" : Path.GetFileName(_path);
         DocTitle.Text = name + (_dirty ? "  •  geändert" : "");
-        Title = name + " – WomText";
+        Title = name + " – WomText " + Aktualisierung.AktuellText;
     }
 
     bool IsEmptyDocument()

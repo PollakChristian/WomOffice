@@ -87,7 +87,7 @@ public partial class TabelleWindow : Window
     {
         var name = _path == null ? "Neue Tabelle" : Path.GetFileName(_path);
         DocTitle.Text = name + (_dirty ? "  •  geändert" : "");
-        Title = name + " – WomCalc";
+        Title = name + " – WomCalc " + Aktualisierung.AktuellText;
     }
 
     bool ConfirmDiscard()
