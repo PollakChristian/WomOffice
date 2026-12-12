@@ -7,7 +7,7 @@
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -16,7 +16,7 @@
     <AssemblyName>WomOffice</AssemblyName>
     <RootNamespace>WomOffice</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.1.1</Version>
+    <Version>1.2.0</Version>
     <Company>Christian Pollak</Company>
     <Product>WomOffice</Product>
     <Description>WomText und WomCalc – Briefe und Tabellen</Description>

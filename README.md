@@ -3,7 +3,12 @@
 Zwei schlanke Windows-Programme für Windows 10/11 im Design von Christian Pollak: **WomText** ersetzt Word, **WomCalc** ersetzt Excel –
 mit genau den Funktionen, die man im Alltag braucht.
 
-**[⬇ Neueste Version herunterladen](../../releases/latest)** · aktuell **1.1.0** · Website: [it-pollak.com](https://www.it-pollak.com/programme/womoffice.html)
+**[⬇ Neueste Version herunterladen](../../releases/latest)** · aktuell **1.2.0** · Website: [it-pollak.com](https://www.it-pollak.com/programme/womoffice.html)
+
+## Neu in Version 1.2.0
+
+- Läuft jetzt auf **.NET 10** (Langzeit-Support bis November 2028). Der Support für .NET 8 endete im November 2026
+- Kommt automatisch per Update, an der Bedienung ändert sich nichts
 
 ## Neu in Version 1.1.0
 
