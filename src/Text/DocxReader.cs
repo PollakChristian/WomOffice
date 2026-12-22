@@ -221,7 +221,7 @@ public class DocxReader
         {
             if (body.Descendants<W.FootnoteReference>().Any() || body.Descendants<W.EndnoteReference>().Any()) Unsupported.Add("Fußnoten");
             if (body.Descendants<W.CommentReference>().Any()) Unsupported.Add("Kommentare");
-            if (body.Descendants<W.InsertedRun>().Any() || body.Descendants<W.DeletedRun>().Any()) Unsupported.Add("Änderungsverfolgung");
+            if (body.Descendants<W.InsertedRun>().Any() || body.Descendants<W.DeletedRun>().Any() || body.Descendants<W.MoveToRun>().Any()) Unsupported.Add("Änderungsverfolgung");
             if (body.Descendants<W.SectionProperties>().Count() > 1) Unsupported.Add("mehrere Abschnitte");
         }
         return fd;
@@ -281,6 +281,7 @@ public class DocxReader
             if (el is W.Paragraph p) foreach (var _ in ReadParagraph(p, target)) { }
             else if (el is W.Table t) { _lists.Clear(); target.Add(ReadTable(t)); }
             else if (el is W.SdtBlock { SdtContentBlock: not null } sdt) ReadBlocksKeepLists(sdt.SdtContentBlock.ChildElements, target);
+            else if (el is W.CustomXmlBlock cx) ReadBlocksKeepLists(cx.ChildElements, target);
         }
     }
 
@@ -499,6 +500,16 @@ public class DocxReader
                     break;
                 case W.SdtRun sdt when sdt.SdtContentRun != null:
                     ReadInlines(sdt.SdtContentRun.ChildElements, para, baseRun, extra, ref inField, pageBreak, link);
+                    break;
+                case W.MoveToRun mv:   // verschobener Text (Änderungsverfolgung) – neue Stelle
+                    ReadInlines(mv.ChildElements, para, baseRun, extra, ref inField, pageBreak, link);
+                    break;
+                case W.BidirectionalOverride or W.BidirectionalEmbedding:
+                    ReadInlines(el.ChildElements, para, baseRun, extra, ref inField, pageBreak, link);
+                    break;
+                case OpenXmlUnknownElement { LocalName: "smartTag" } sm:
+                    // Smarttags aus Word 2003–2007 umschließen normalen Text (Orte, Namen …)
+                    ReadInlines(new W.Paragraph { InnerXml = sm.InnerXml }.ChildElements, para, baseRun, extra, ref inField, pageBreak, link);
                     break;
                 case W.CustomXmlRun cxr:
                     ReadInlines(cxr.ChildElements, para, baseRun, extra, ref inField, pageBreak, link);
