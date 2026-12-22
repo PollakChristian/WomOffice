@@ -247,6 +247,14 @@ public static class SelfTest
         Check("WENN", CellText.Display(w2.Cell("C2"), out _) == "hoch");
         Check("Datum + 30", CellText.Display(w2.Cell("D3"), out _) == "31.12.2026", CellText.Display(w2.Cell("D3"), out _));
         Check("Formel deutsch", CellText.EditText(w2.Cell("B4")) == "=SUMME(B2:B3)");
+        var mehrfach = Path.Combine(dir, "mehrfach.xlsx");
+        for (var i = 1; i <= 3; i++)
+        {
+            ws.Cell("F1").Value = i;
+            XlDatei.Speichern(wb, mehrfach);
+            using var wbM = new XLWorkbook(mehrfach);
+            Check($"Speichern Nr. {i} in derselben Sitzung", wbM.Worksheet(1).Cell("F1").Value.Equals(i));
+        }
         var csv = Path.Combine(dir, "tabelle.csv");
         CsvIo.Save(w2, csv);
         using var wb3 = CsvIo.Load(csv);

@@ -195,10 +195,13 @@ public partial class TabelleWindow : Window
         try
         {
             Mouse.OverrideCursor = Cursors.Wait;
-            var tmp = path + ".wom-tmp";
-            if (ext == ".csv") CsvIo.Save(Ws, tmp);
-            else _wb.SaveAs(tmp);
-            File.Move(tmp, path!, true);
+            if (ext == ".csv")
+            {
+                var tmp = path + ".wom-tmp";
+                CsvIo.Save(Ws, tmp);
+                File.Move(tmp, path!, true);
+            }
+            else XlDatei.Speichern(_wb, path!);
             _path = path;
             _dirty = false;
             UpdateTitle();
