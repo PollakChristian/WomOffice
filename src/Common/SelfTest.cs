@@ -259,6 +259,11 @@ public static class SelfTest
         CsvIo.Save(w2, csv);
         using var wb3 = CsvIo.Load(csv);
         Check("CSV", CellText.Display(wb3.Worksheet(1).Cell("B4"), out _).StartsWith("922,5"), CellText.Display(wb3.Worksheet(1).Cell("B4"), out _));
+        var nummern = Path.Combine(dir, "nummern.csv");
+        const string inhalt = "PLZ;Artikel;Konto;Betrag\r\n01067;3E8;1234567890123456789;12,5\r\n";
+        File.WriteAllText(nummern, inhalt);
+        using (var wb4 = CsvIo.Load(nummern)) CsvIo.Save(wb4.Worksheet(1), nummern);
+        Check("CSV: Nummern bleiben unverändert", File.ReadAllText(nummern) == inhalt, File.ReadAllText(nummern));
         XpsOut(SheetPrint.Build(w2, w2.RangeUsed()!, "Haushalt", out _), null, Path.Combine(dir, "tabelle.xps"));
     }
 

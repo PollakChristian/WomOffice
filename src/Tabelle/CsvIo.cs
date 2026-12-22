@@ -9,6 +9,9 @@ public static class CsvIo
 {
     static readonly CultureInfo De = new("de-DE");
 
+    /// <summary>Sieht aus wie eine Zahl, würde als Zahl aber verändert: führende Null, mehr als 15 Ziffern, „3E8“.</summary>
+    static readonly System.Text.RegularExpressions.Regex NurText = new(@"^\s*[+-]?(0\d+|\d{16,}|\d+[eE][+-]?\d+)\s*$");
+
     public static XLWorkbook Load(string file)
     {
         var bytes = File.ReadAllBytes(file);
@@ -33,7 +36,9 @@ public static class CsvIo
                 var v = row[c];
                 if (v.Length == 0) continue;
                 var cell = ws.Cell(r, c + 1);
-                if (sep == ',' && CellText.TryNumber(v, out _) == false && double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var inv))
+                if (NurText.IsMatch(v))
+                    cell.SetValue(v); // PLZ, Telefon-, Konto- und Artikelnummern unverändert lassen
+                else if (sep == ',' && CellText.TryNumber(v, out _) == false && double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var inv))
                     cell.Value = inv; // englische CSV
                 else if (v.StartsWith('='))
                     cell.Value = v;   // Formeln aus CSV nicht ausführen
@@ -87,7 +92,7 @@ public static class CsvIo
                     var v = cell.Value;
                     string s = v.Type switch
                     {
-                        XLDataType.Number => v.GetNumber().ToString("0.##########", De),
+                        XLDataType.Number => v.GetNumber().ToString("0.###############", De),
                         XLDataType.DateTime => CellText.Display(cell, out _),
                         _ => CellText.Display(cell, out _)
                     };

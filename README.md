@@ -9,6 +9,7 @@ mit genau den Funktionen, die man im Alltag braucht.
 
 - **WomCalc:** Mehrfaches Speichern in derselben Sitzung, Speichern einer gerade geöffneten CSV als .xlsx und Rückgängig nach dem Speichern funktionieren jetzt zuverlässig
 - **WomCalc:** Aus einer .xlsm als .xlsx gespeicherte Tabellen lassen sich in Excel öffnen
+- **WomCalc:** Postleitzahlen, Telefon-, Konto- und Artikelnummern in CSV-Dateien bleiben unverändert (z. B. 01067, 3E8)
 - **WomText:** Text in Smarttags (ältere Word-Dokumente) und verschobener Text aus der Änderungsverfolgung geht nicht mehr verloren
 
 ## Neu in Version 1.2.1
