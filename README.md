@@ -3,7 +3,13 @@
 Zwei schlanke Windows-Programme für Windows 10/11 im Design von Christian Pollak: **WomText** ersetzt Word, **WomCalc** ersetzt Excel –
 mit genau den Funktionen, die man im Alltag braucht.
 
-**[⬇ Neueste Version herunterladen](../../releases/latest)** · aktuell **1.2.1** · Website: [it-pollak.com](https://www.it-pollak.com/programme/womoffice.html)
+**[⬇ Neueste Version herunterladen](../../releases/latest)** · aktuell **1.2.2** · Website: [it-pollak.com](https://www.it-pollak.com/programme/womoffice.html)
+
+## Neu in Version 1.2.2
+
+- **WomCalc:** Mehrfaches Speichern in derselben Sitzung, Speichern einer gerade geöffneten CSV als .xlsx und Rückgängig nach dem Speichern funktionieren jetzt zuverlässig
+- **WomCalc:** Aus einer .xlsm als .xlsx gespeicherte Tabellen lassen sich in Excel öffnen
+- **WomText:** Text in Smarttags (ältere Word-Dokumente) und verschobener Text aus der Änderungsverfolgung geht nicht mehr verloren
 
 ## Neu in Version 1.2.1
 
